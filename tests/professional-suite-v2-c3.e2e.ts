@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const root='http://127.0.0.1:4330/risto-lab/instructor/professional-suite-v2/';
+const root='http://127.0.0.1:4330/risto-lab/instructor/professional-suite-v2/c3/';
 test('C3 Home and sales share one in-memory session, valid economics, filter and Office export',async({page},info)=>{
  test.setTimeout(60000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.setViewportSize({width:1440,height:900});await page.goto(root);
  await expect(page.locator('#homeFood')).toHaveText('40,99%');await expect(page.locator('#homeAvg')).toContainText('7,45');await expect(page.locator('#homeReview')).toHaveText('6');await expect(page.locator('#completePct')).toHaveText('50%');await info.attach('home-desktop',{body:await page.screenshot(),contentType:'image/png'});
