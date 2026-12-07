@@ -28,11 +28,6 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Resolve targeted Astro patch (temporary lockfile generation)
-        run: |
-          cp package-lock.json /tmp/risto-lock-before.json
-          npm install --package-lock-only --save-exact astro@7.4.14 --ignore-scripts --no-audit --no-fund
-          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("/tmp/risto-lock-before.json","utf8")),b=JSON.parse(fs.readFileSync("package-lock.json","utf8"));console.log("RISTO_LOCK_META "+JSON.stringify(Object.fromEntries(Object.entries(b).filter(([k])=>k!=="packages"))));for(const k of Object.keys(a.packages))if(!(k in b.packages))console.log("RISTO_LOCK_DELETE "+JSON.stringify(k));for(const [k,v] of Object.entries(b.packages))if(JSON.stringify(a.packages[k])!==JSON.stringify(v))console.log("RISTO_LOCK_ENTRY "+JSON.stringify([k,v]));console.log("RISTO_LOCK_DONE "+Object.keys(b.packages).length)'
       - run: npm ci
       - run: node scripts/suite-dependency-audit.mjs
       - run: npm run check
