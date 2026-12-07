@@ -2,13 +2,13 @@
 import {withBase} from '../../../../lib/urls';
 import Hub from '../../../../layouts/Instructor.astro';
 const active=[
- {n:'01',title:'Ricettario',desc:'Costruisci il ricettario: ingredienti, quantità, rese e sottoricette.',href:'/instructor/recipe-manager/',state:'Anteprima',review:'Controlla quantità, provenienza e ricette incomplete.',output:'Archivio ricette JSON / CSV'},
- {n:'02',title:'Prodotti e fornitori',desc:'Collega i prodotti acquistati ai fabbisogni delle ricette.',href:'/instructor/supplier-manager/',state:'Anteprima',review:'Controlla confezioni, prezzi, schede e collegamenti.',output:'Collegamenti fornitori JSON'},
- {n:'03',title:'Allergeni',desc:'Analizza i 14 gruppi UE e organizza la verifica documentale.',href:'/instructor/menu-engineering/matrice-allergeni/',state:'Beta',review:'Controlla indizi, dubbi, tracce e documenti originali.',output:'Matrice e sessione di lavoro'},
- {n:'04',title:'Costi dei piatti',desc:'Calcola costi, margini e scenari di prezzo.',href:'/instructor/food-cost-calculator/',state:'Beta sperimentale',review:'Controlla prezzi, date, quantità e ipotesi; verifica delle fonti necessaria.',output:'Risultati JSON / CSV'},
- {n:'05',title:'Vendite e margini',desc:'Confronta popolarità e margine per categoria e periodo.',href:'/instructor/menu-engineering-dashboard/',state:'Beta sperimentale',review:'Verifica periodo, vendite, prezzi senza IVA e costi per porzione.',output:'Sessione e rapporto JSON / CSV'},
- {n:'06',title:'Carta del menu',desc:'Progetta la carta in tre stili e più lingue.',href:'/instructor/menu-design-studio/',state:'Beta sperimentale',review:'Verifica traduzioni, allergeni e impaginazione prima di pubblicare.',output:'Bozza stampabile / JSON per revisione OSA'},
- {n:'07',title:'Scenari',desc:'Confronta scenari economici mensili, margini e pareggio.',href:'/instructor/restaurant-simulator/',state:'Beta sperimentale',review:'Verifica dati, aliquota effettiva, costi e ipotesi di domanda.',output:'Scenari JSON / CSV'}
+ {n:'01',title:'Ricettario',desc:'Costruisci il ricettario: ingredienti, quantità, rese e sottoricette.',href:'/instructor/recipe-manager/',state:'Versione di prova',review:'Controlla quantità, provenienza e ricette incomplete.',output:'Ricettario salvato / CSV'},
+ {n:'02',title:'Prodotti e fornitori',desc:'Collega i prodotti acquistati ai fabbisogni delle ricette.',href:'/instructor/supplier-manager/',state:'Versione di prova',review:'Controlla confezioni, prezzi, schede e collegamenti.',output:'Dati acquisti per il calcolo dei costi'},
+ {n:'03',title:'Allergeni',desc:'Analizza i 14 gruppi UE e organizza la verifica documentale.',href:'/instructor/menu-engineering/matrice-allergeni/',state:'Versione di prova',review:'Controlla indizi, dubbi, tracce e documenti originali.',output:'Matrice e sessione di lavoro'},
+ {n:'04',title:'Costi dei piatti',desc:'Calcola costi, margini e scenari di prezzo.',href:'/instructor/food-cost-calculator/',state:'Versione di prova',review:'Controlla prezzi, date, quantità e ipotesi; verifica delle fonti necessaria.',output:'Calcolo salvato / CSV'},
+ {n:'05',title:'Vendite e margini',desc:'Confronta popolarità e margine per categoria e periodo.',href:'/instructor/menu-engineering-dashboard/',state:'Versione di prova',review:'Verifica periodo, vendite, prezzi senza IVA e costi per porzione.',output:'Copia di lavoro e report'},
+ {n:'06',title:'Carta del menu',desc:'Progetta la carta in tre stili e più lingue.',href:'/instructor/menu-design-studio/',state:'Versione di prova',review:'Verifica traduzioni, allergeni e impaginazione prima di pubblicare.',output:'Bozza stampabile per revisione OSA'},
+ {n:'07',title:'Scenari',desc:'Confronta scenari economici mensili, margini e pareggio.',href:'/instructor/restaurant-simulator/',state:'Versione di prova',review:'Verifica dati, aliquota effettiva, costi e ipotesi di domanda.',output:'Scenari salvati / CSV'}
 ];
 const guide=[
   {
@@ -33,8 +33,8 @@ const guide=[
     ],
     "result": "Un ricettario ordinato, riutilizzabile per acquisti, allergeni e costi",
     "cta": "Crea il ricettario",
-    "imports": "CSV, JSON (schema ricette)",
-    "exports": "JSON, CSV · MD, XLSX, DOCX, PDF tramite stampa"
+    "imports": "CSV o ricettario salvato",
+    "exports": "Copia di lavoro, CSV, Excel, Word, PDF tramite stampa"
   },
   {
     "desc": "Organizza i prodotti che acquisti, i loro prezzi e le schede tecniche, collegandoli alle ricette.",
@@ -58,8 +58,8 @@ const guide=[
     ],
     "result": "Un archivio acquisti collegato agli ingredienti delle ricette",
     "cta": "Organizza gli acquisti",
-    "imports": "JSON (ricette o sessione)",
-    "exports": "JSON · MD, XLSX, DOCX, PDF tramite stampa"
+    "imports": "Ricettario o copia di lavoro",
+    "exports": "Copia di lavoro, Excel, Word, PDF tramite stampa"
   },
   {
     "desc": "Individua i possibili allergeni dei piatti e organizza le verifiche necessarie, senza dare per certa la loro assenza.",
@@ -83,8 +83,8 @@ const guide=[
     ],
     "result": "Una matrice di lavoro da verificare, non una dichiarazione per il cliente",
     "cta": "Analizza gli allergeni",
-    "imports": "XLSX, XLS, CSV, DOCX, PDF, MD, TXT · sessione JSON",
-    "exports": "XLSX, DOCX, MD, PDF tramite stampa · sessione JSON"
+    "imports": "Excel, CSV, Word, PDF, testo o copia di lavoro",
+    "exports": "Excel, Word, PDF tramite stampa e copia di lavoro"
   },
   {
     "desc": "Scopri quanto costa preparare una porzione e valuta il prezzo di vendita e il margine, senza confondere i costi mancanti con zero.",
@@ -108,8 +108,8 @@ const guide=[
     ],
     "result": "Costo per porzione e indicatori utili per valutare il prezzo",
     "cta": "Calcola il costo del piatto",
-    "imports": "JSON (archivi RISTO-LAB)",
-    "exports": "JSON, CSV · MD, XLSX, DOCX, PDF tramite stampa"
+    "imports": "File salvati da RISTO-LAB",
+    "exports": "Copia di lavoro, CSV, Excel, Word, PDF tramite stampa"
   },
   {
     "desc": "Capisci quali piatti vendono di più, quali offrono un buon margine e quali meritano un intervento.",
@@ -133,8 +133,8 @@ const guide=[
     ],
     "result": "Una radiografia delle vendite e dei margini per decidere come migliorare la carta",
     "cta": "Analizza il rendimento del menu",
-    "imports": "JSON (calcoli o sessione)",
-    "exports": "JSON, CSV · MD, XLSX, DOCX, PDF tramite stampa"
+    "imports": "Excel, costi salvati o copia di lavoro",
+    "exports": "Copia di lavoro, CSV, Excel, Word, PDF tramite stampa"
   },
   {
     "desc": "Trasforma i dati dei piatti in una carta elegante, scegliendo stile, lingue e formato.",
@@ -158,8 +158,8 @@ const guide=[
     ],
     "result": "Una bozza della carta pronta per la revisione, non per la pubblicazione",
     "cta": "Progetta la carta",
-    "imports": "JSON (schema menu)",
-    "exports": "JSON, MD, XLSX, DOCX · bozza PDF tramite stampa (dopo controlli)"
+    "imports": "Dati della carta salvati",
+    "exports": "Copia di lavoro, Excel, Word e bozza PDF tramite stampa (dopo controlli)"
   },
   {
     "desc": "Esplora come cambiano ricavi, costi e risultato economico mensile quando modifichi le ipotesi del ristorante.",
@@ -183,8 +183,8 @@ const guide=[
     ],
     "result": "Due scenari mensili confrontabili, non una previsione delle vendite",
     "cta": "Simula la gestione del ristorante",
-    "imports": "JSON (schema scenario)",
-    "exports": "JSON, CSV · MD, XLSX, DOCX, PDF tramite stampa"
+    "imports": "Scenario salvato",
+    "exports": "Copia di lavoro, CSV, Excel, Word, PDF tramite stampa"
   }
 ];
 const steps=[['Acquisisci','Raccogli dati e fonti'],['Analizza','Ottieni un risultato preliminare'],['Verifica','Controlla evidenze e dati mancanti'],['Valida','Documenta la decisione umana'],['Migliora','Correggi e ripeti l’analisi']];
@@ -193,7 +193,7 @@ const steps=[['Acquisisci','Raccogli dati e fonti'],['Analizza','Ottieni un risu
  <div class="academy-dash suite-page">
   <header class="suite-intro"><div><p class="eyebrow">RISTO-LAB / PROFESSIONAL SUITE</p><h1>Professional Suite</h1><p class="suite-lead">Scegli l’obiettivo che vuoi raggiungere: creare un ricettario, controllare acquisti e allergeni, calcolare i costi, migliorare la carta o confrontare scenari. Ogni strumento ti guida dal primo dato al risultato.</p><div class="suite-actions"><a class="button" href="#suite-open">Scegli uno strumento</a><a class="button secondary" href={withBase('/instructor/')}>Torna all'Instructor Hub</a></div></div><div class="suite-overview" aria-label="Stato della suite"><span><strong>{active.length}</strong> Strumenti accessibili</span><span><strong>1.0</strong> Release candidate</span><p>Anteprime e beta · verifica umana necessaria</p></div></header>
   <section class="academy-library suite-section" aria-labelledby="suite-open"><div class="suite-heading"><div><p class="eyebrow">AREA OPERATIVA</p><h2 id="suite-open">Scegli lo strumento</h2></div><p>Scopri cosa puoi fare e segui i passaggi in ordine</p></div><div class="suite-grid">{active.map((x,i)=><article class="rl-white-panel suite-card"><div class="suite-card-top"><span class="suite-number" aria-hidden="true">{x.n}</span><span class="suite-state">{x.state}</span></div><h3>{x.title}</h3><p class="suite-purpose">{guide[i].desc}</p><div class="suite-action-guide"><strong>Come si usa</strong><ol>{guide[i].steps.map(([label,step])=><li><b>{label}</b><span>{step}</span></li>)}</ol></div><div class="suite-result"><strong>Cosa ottieni</strong><p>{guide[i].result}</p></div><div class="suite-review"><strong>Prima di concludere</strong><p>{x.review}</p></div><details class="suite-format-details"><summary>Formati di importazione ed esportazione</summary><dl class="suite-formats"><div><dt>Importazione</dt><dd>{guide[i].imports}</dd></div><div><dt>Esportazione</dt><dd>{guide[i].exports}</dd></div></dl></details><a class="button secondary" href={withBase(x.href)} aria-label={`${guide[i].cta} · Apri ${x.title}`}>{guide[i].cta} <span aria-hidden="true">→</span></a></article>)}</div></section>
-  <section class="academy-library suite-section" aria-labelledby="suite-flow"><p class="eyebrow">METODO RISTO-LAB</p><h2 id="suite-flow">Dai dati alla decisione</h2><ol class="suite-steps">{steps.map(([title,desc],i)=><li><span class="suite-step-number">{String(i+1).padStart(2,'0')}</span><strong>{title}</strong><span>{desc}</span></li>)}</ol><p class="suite-note">Non devi usare tutti gli strumenti: scegli quello che risponde alla tua esigenza. Salva sempre il lavoro prima di passare a un altro modulo. Gli archivi JSON consentono il trasferimento dei dati tra strumenti; i dati non si trasferiscono automaticamente. Un risultato preliminare non è una validazione professionale. I report MD, Excel, Word e PDF sono documenti di consultazione: non sostituiscono gli archivi JSON per lo scambio dei dati. Le importazioni richiedono i formati e gli schemi indicati.</p></section>
+  <section class="academy-library suite-section" aria-labelledby="suite-flow"><p class="eyebrow">METODO RISTO-LAB</p><h2 id="suite-flow">Dai dati alla decisione</h2><ol class="suite-steps">{steps.map(([title,desc],i)=><li><span class="suite-step-number">{String(i+1).padStart(2,'0')}</span><strong>{title}</strong><span>{desc}</span></li>)}</ol><p class="suite-note">Non devi usare tutti gli strumenti: scegli quello che risponde alla tua esigenza. Salva sempre il lavoro prima di passare a un altro modulo. Gli archivi JSON consentono il trasferimento dei dati tra strumenti; i dati non si trasferiscono automaticamente. Un risultato preliminare non è una validazione professionale. I report MD, I report Excel, Word e PDF servono per consultare i risultati. Per riprendere il lavoro o passare i dati a un altro modulo, usa i file salvati con le funzioni dedicate.</p></section>
   <section class="gourmet-menu-study"><div><p class="eyebrow">PERCORSO FORMATIVO</p><h2>La radiografia del menu</h2><p>Studia il metodo prima di applicarlo agli strumenti operativi.</p></div><a class="button secondary" href={withBase('/instructor/menu-engineering/')}>Apri Menu Engineering</a></section>
  </div>
 </Hub>
