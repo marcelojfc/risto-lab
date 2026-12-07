@@ -23,6 +23,6 @@ test('C6.5 new Suite automated accessibility inventory',async({page},info)=>{
  const result=await page.evaluate(async()=>{const r=await (window as any).axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map((v:any)=>({id:v.id,impact:v.impact,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))}))});findings.push({width,module:id,violations:result});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }}
  await info.attach('suite-v2-axe-inventory',{body:JSON.stringify(findings,null,2),contentType:'application/json'});console.log('SUITE_V2_AXE '+JSON.stringify(findings.map(f=>({...f,violations:f.violations.map((v:any)=>({id:v.id,impact:v.impact,targets:v.nodes.map((n:any)=>n.target)}))}))));
- // Inventory records all findings. Final acceptance must resolve them; this test is not certification.
- expect(findings).toHaveLength(18);
+ // Gate the selected automated rules on all 18 screen/viewport combinations; not a WCAG certification.
+ expect(findings).toHaveLength(18);expect(findings.flatMap(x=>x.violations)).toEqual([]);
 });
