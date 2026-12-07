@@ -73,10 +73,10 @@ test('Professional Suite navigation works in desktop, tablet and mobile layouts'
   await expect(page).toHaveURL(suite);
   await expect(page.getByRole('heading',{name:'Professional Suite',exact:true})).toBeVisible();
   await expect(page.locator('.suite-card a')).toHaveCount(7);
-  await expect(page.getByRole('heading',{name:'Menu Design Studio',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Carta del menu',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   if(width<=800){const nav=page.locator('.suite-primary-nav');expect(await nav.evaluate(el=>getComputedStyle(el).display)).toBe('grid');}
-  for(const [label,route] of [['Recipe Manager','/instructor/recipe-manager/'],['Supplier Manager','/instructor/supplier-manager/'],['Matrice Allergeni','/instructor/menu-engineering/matrice-allergeni/'],['Food Cost Calculator','/instructor/food-cost-calculator/']]){
+  for(const [label,route] of [['Ricettario','/instructor/recipe-manager/'],['Prodotti e fornitori','/instructor/supplier-manager/'],['Allergeni','/instructor/menu-engineering/matrice-allergeni/'],['Costi dei piatti','/instructor/food-cost-calculator/']]){
    await page.locator('.suite-card').getByRole('link',{name:new RegExp('Apri '+label)}).click();
    await expect(page).toHaveURL(root+route);
    await expect(page.getByRole('heading',{level:1})).toBeVisible();
