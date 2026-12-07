@@ -22,13 +22,13 @@ export function createIntelligencePanel(host){
  host.append(el('h4',t.classes));const classes=el('div');classes.className='intel-classes';for(const [k,v] of Object.entries(summary.counts)){const c=el('div');c.className='intel-class '+k;c.append(el('span',cls(k)),el('strong',n(v)));classes.append(c)}host.append(classes);
  const grid=el('div');grid.className='intel-grid';const top=el('div'),priorities=el('div');top.append(el('h4',t.top));priorities.append(el('h4',t.priorities),el('p',t.shown+': '+summary.priorities.length+' / '+summary.priorityCount));
  const ranked=el('ol');ranked.className='intel-list';const review=el('ol');review.className='intel-list';
- const detail=el('div');detail.id='intelDetail';const select=el('select');select.id='intelDish';
+ const detail=el('div');detail.id='intelDetail';detail.setAttribute('role','region');detail.setAttribute('aria-labelledby','dishProfileHeading');const select=el('select');select.id='intelDish';
  const choose=id=>{selected=id;select.value=id;drawDetail();select.focus();};
  const link=r=>{const b=el('button',r.name);b.type='button';b.className='intel-dish-link';b.onclick=()=>choose(r.id);return b};
  for(const r of summary.top){const li=el('li');li.append(link(r),el('strong',m(r.totalContribution)));const bar=el('progress');bar.max=summary.top[0].totalContribution;bar.value=r.totalContribution;bar.setAttribute('aria-label',r.name+' · '+t.contribution);li.append(bar);ranked.append(li)}
  for(const r of summary.priorities){const li=el('li');li.append(link(r),el('p',t[r.priority]));review.append(li)}
  top.append(summary.top.length?ranked:el('p',t.none));priorities.append(summary.priorities.length?review:el('p',t.none));grid.append(top,priorities);host.append(grid);
- const note=el('p',t.note);note.className='muted';host.append(note,el('h4',t.dish));
+ const note=el('p',t.note);note.className='muted';host.append(note);const dishHeading=el('h4',t.dish);dishHeading.id='dishProfileHeading';host.append(dishHeading);
  for(const r of summary.items){const o=el('option',r.name+' · '+r.id);o.value=r.id;select.append(o)}select.value=selected;const label=el('label',t.select);label.append(select);host.append(label,detail);
  function drawDetail(){const r=summary.items.find(x=>x.id===selected);if(!r)return;const d=el('dl');d.className='intel-detail';for(const [k,v] of [['classification',cls(r.classification)],['net',m(r.net)],['cost',m(r.cost)],['margin',m(r.margin)],['contribution',m(r.totalContribution)],['sold',n(r.sold)],['share',p(r.share)],['food',r.foodCostPct===null?t.missing:n(r.foodCostPct)+'%'],['reference',r.reference||t.missing]]){const cell=el('div');cell.append(el('dt',t[k]),el('dd',v));d.append(cell)}const culinaryHost=el('div');culinaryHost.className='culinary-panel';detail.replaceChildren(d,culinaryHost);culinary.render(culinaryHost,r,lang,analysis.simulation);}
  select.onchange=()=>{selected=select.value;drawDetail()};drawDetail();
