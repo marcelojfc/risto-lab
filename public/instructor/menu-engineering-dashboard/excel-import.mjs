@@ -1,4 +1,4 @@
-import {blank,row,validate} from './model.mjs';
+import {blank,row,validate,simulated} from './model.mjs';
 // Restricted XLSX template reader. No network, macros, formula evaluation or external relationships.
 const LIMIT=5*1024*1024,XML_LIMIT=4*1024*1024;
 const invalid=(reason='invalid_excel')=>{throw Error(reason)};
@@ -30,7 +30,7 @@ const H={
  es:{meta:['Campo','Valor'],keys:['Categoría','Desde','Hasta','Fuente de ventas','Todos los platos presentes','Datos simulados'],head:['Plato','Raciones vendidas','Precio sin IVA (€)','Coste ingredientes (€)','Fuente del coste','ID receta (opcional)'],yes:'Sí',no:'No'},
  en:{meta:['Field','Value'],keys:['Category','From','To','Sales source','All dishes included','Simulated data'],head:['Dish','Portions sold','Net selling price (€)','Ingredient cost (€)','Cost source','Recipe ID (optional)'],yes:'Yes',no:'No'}
 };
-export function excelTemplate(session,language='it'){const h=H[language]||H.it;return {title:'RISTO-LAB · Menu Intelligence',notice:'Internal working template / Modello di lavoro interno. Values only; do not rename the sheets Dati / Piatti. One category per period. Dates YYYY-MM-DD.',sections:[{title:'Dati',rows:[h.meta,...h.keys.map((k,i)=>[k,[session.category,session.start,session.end,session.salesReference,session.complete?h.yes:h.no,session.simulation?h.yes:h.no][i]])]},{title:'Piatti',rows:[h.head,...(session.rows.length?session.rows.map(r=>[r.name,r.sold??'',r.net??'',r.cost??'',r.reference,r.id]):[['','','','','','']])]}]}}
+export function excelTemplate(session,language='it'){const h=H[language]||H.it;return {title:'RISTO-LAB · Menu Intelligence',notice:'Internal working template / Modello di lavoro interno. Values only; do not rename the sheets Dati / Piatti. One category per period. Dates YYYY-MM-DD.',sections:[{title:'Dati',rows:[h.meta,...h.keys.map((k,i)=>[k,[session.category,session.start,session.end,session.salesReference,session.complete?h.yes:h.no,simulated(session)?h.yes:h.no][i]])]},{title:'Piatti',rows:[h.head,...(session.rows.length?session.rows.map(r=>[r.name,r.sold??'',r.net??'',r.cost??'',r.reference,r.id]):[['','','','','','']])]}]}}
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>String(x??'').trim()===b[i]);
 function parseRows(doc,shared,maxRow,maxCol){
  const cells=new Map();for(const c of tags(doc,'c')){const addr=c.getAttribute('r')||'',m=/^([A-Z]+)([1-9][0-9]*)$/.exec(addr);if(!m)invalid();let col=0;for(const k of m[1])col=col*26+k.charCodeAt(0)-64;const r=Number(m[2]);if(!Number.isSafeInteger(r))invalid();const t=c.getAttribute('t')||'n',v=one(c,'v'),inline=one(c,'is'),formula=one(c,'f');if(!v&&!inline&&!formula)continue;if(r>maxRow||col>maxCol)invalid('excel_template');if(cells.has(addr))invalid();if(formula)invalid('excel_formula');let value;
