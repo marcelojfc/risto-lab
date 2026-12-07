@@ -1,3 +1,4 @@
+import {renderMenuHandoff} from './menu-handoff-ui.mjs';
 import {createDishBundle,restoreDishBundle,invalidateTraining} from './workspace-core.mjs';
 import {createTrainingState,renderTraining} from './training-ui.mjs';
 import {createServiceState,renderService} from './service-ui.mjs';
@@ -16,7 +17,7 @@ export function createCulinaryPanel(){
  let archive=null,archiveDigest=null,drafts=new Map(),communications=new Map(),services=new Map(),trainings=new Map(),previous=null,epoch=0;
  return {
  reset(analysis){if(previous!==analysis){previous=analysis;for(const c of communications.values())revokeCommunication(c);for(const t of trainings.values())invalidateTraining(t);epoch++}},
- render(host,dish,lang){
+ render(host,dish,lang,simulation){
  const t=T[lang]||T.it;host.replaceChildren(el('h4',t.title));
  const file=el('input');file.type='file';file.accept='.json,application/json';file.id='culinaryArchive';
  const label=el('label',t.import);label.append(file);host.append(label);
@@ -38,7 +39,7 @@ export function createCulinaryPanel(){
   const save=el('button',t.saveAll);save.id='workspaceExport';save.type='button';const load=el('input');load.id='workspaceImport';load.type='file';load.accept='.json,application/json';const loadLabel=el('label',t.loadAll);loadLabel.append(load);const backupStatus=el('p');backupStatus.id='workspaceStatus';backupStatus.setAttribute('role','status');
   save.onclick=()=>{try{const data=createDishBundle(dish,archiveDigest,{observations:draft,communication,service,training});const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='risto-lab-dish-workspace.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch{backupStatus.textContent=t.bundleError}};
   load.onchange=async()=>{const f=load.files?.[0];if(!f)return;const ticket=++epoch;try{if(f.size>5000000)throw Error();const next=restoreDishBundle(JSON.parse(await f.text()),dish,archiveDigest);if(ticket!==epoch||!host.isConnected||!backup.isConnected)return;if(!confirm(t.replace))return;drafts.set(dish.id,next.observations);communications.set(dish.id,next.communication);services.set(dish.id,next.service);trainings.set(dish.id,next.training);draw();body.querySelector('#workspaceStatus').textContent=t.bundleOK}catch{if(ticket===epoch&&backup.isConnected)backupStatus.textContent=t.bundleError}finally{load.value=''}};
-  backup.append(el('p',t.portability),save,loadLabel,backupStatus);
+  backup.append(el('p',t.portability),save,loadLabel,backupStatus);const handoff=el('div');handoff.className='training-block';body.append(handoff);renderMenuHandoff(handoff,dish,communication,lang,simulation);
  }
  clear.onclick=()=>{if(!confirm(t.archiveConfirm))return;archive=null;archiveDigest=null;drafts.clear();communications.clear();services.clear();trainings.clear();epoch++;clear.disabled=true;state.textContent='';draw()};
  file.onchange=async()=>{const f=file.files?.[0];if(!f)return;const ticket=++epoch;try{if(f.size>20000000)throw Error();const raw=await f.text(),next=indexRecipes(JSON.parse(raw));const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,'0')).join('');if(ticket!==epoch||!host.isConnected)return;if(archiveDigest&&archiveDigest!==digest&&!confirm(t.archiveConfirm))return;if(archiveDigest!==digest){drafts.clear();communications.clear();services.clear();trainings.clear()}archive=next;archiveDigest=digest;clear.disabled=false;state.textContent=t.loaded+': '+archive.size;draw()}catch{if(ticket===epoch&&host.isConnected)state.textContent=t.invalid}finally{file.value=''}};
