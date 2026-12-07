@@ -9,6 +9,7 @@ on:
       - 'tests/human-review*'
       - 'tests/quality-history*'
       - 'tests/menu-dashboard*'
+      - 'tests/professional-suite-v2-uat-*.e2e.ts'
       - 'tests/menu-classify*'
       - 'scripts/**'
       - 'package*.json'
@@ -36,4 +37,4 @@ jobs:
       - run: npm run publication:gate
       - run: npx tsx --test tests/human-review.test.ts tests/quality-history.test.ts tests/menu-dashboard.test.ts
       - run: node --test tests/menu-classify.test.mjs
-      - run: npx playwright test tests/suite-ux.e2e.ts tests/human-review.e2e.ts tests/quality-history.e2e.ts tests/menu-dashboard.e2e.ts tests/food-cost.e2e.ts tests/matrice-allergeni.e2e.ts
+      - run: npx playwright test tests/suite-ux.e2e.ts tests/human-review.e2e.ts tests/quality-history.e2e.ts tests/menu-dashboard.e2e.ts tests/professional-suite-v2-uat-c4.e2e.ts tests/professional-suite-v2-uat-c5.e2e.ts tests/professional-suite-v2-uat-c61.e2e.ts tests/food-cost.e2e.ts tests/matrice-allergeni.e2e.ts
