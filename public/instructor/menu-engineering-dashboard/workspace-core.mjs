@@ -21,6 +21,8 @@ export function invalidateTraining(state,language=null){
  return changed;
 }
 function identity(dish,digest){if(typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))fail();return {recipeId:str(dish.id,200),name:str(dish.name,300),category:str(dish.category,300),archiveSha256:digest}}
+export function emptyHandoff(){return {name:Object.fromEntries(langs.map(l=>[l,''])),category:Object.fromEntries(langs.map(l=>[l,''])),price:'',include:false}}
+function cleanHandoff(x){obj(x);return {name:fields(x.name,langs,300),category:fields(x.category,langs,300),price:str(x.price,32),include:bool(x.include)}}
 function cleanState(x){
  obj(x);const c=obj(x.communication),s=obj(x.service),t=obj(x.training);
  if(!Array.isArray(c.selected)||c.selected.length>vocabulary.length||new Set(c.selected).size!==c.selected.length||c.selected.some(v=>!vocabulary.some(w=>w.id===v)))fail();
@@ -29,7 +31,7 @@ function cleanState(x){
  const training={language:textLang(t.language),scenario:pick(t.scenario,scenarioIds),register:pick(t.register,registers),briefings:byLang(t.briefings,v=>{obj(v);const a=Object.fromEntries(briefingItems.map(r=>{const e=obj(v[r.id]);return [r.id,{checked:bool(e.checked),reference:str(e.reference,1000)}]}));briefing(a,briefingItems);return a}),assessments:{}};
  const aa=obj(t.assessments),keys=Object.keys(aa);if(keys.length>54)fail();
  for(const k of keys){const [l,sc,r,...extra]=k.split('/');if(extra.length||!langs.includes(l)||!scenarioIds.includes(sc)||!registers.includes(r))fail();const a=assessment(aa[k]);if(aa[k].previous!==undefined)a.previous=assessment(aa[k].previous);training.assessments[k]=a}
- return {observations:fields(x.observations,['technique','sensory','origin','service','evidence'],2000),communication:comm,service,training};
+ return {observations:fields(x.observations,['technique','sensory','origin','service','evidence'],2000),communication:comm,service,training,handoff:x.handoff===undefined?emptyHandoff():cleanHandoff(x.handoff)};
 }
 export function createDishBundle(dish,digest,state){return {schema:'ristolab.dish-workspace/1',purpose:'internal_draft_not_publication',identity:identity(dish,digest),state:cleanState(state)}}
-export function restoreDishBundle(input,dish,digest){obj(input);if(input.schema!=='ristolab.dish-workspace/1'||input.purpose!=='internal_draft_not_publication')fail();const expected=identity(dish,digest),actual=obj(input.identity);for(const k of Object.keys(expected))if(actual[k]!==expected[k])fail();const state=cleanState(input.state);for(const l of langs)state.communication.texts[l].reviewed=false;invalidateTraining(state.training);return state}
+export function restoreDishBundle(input,dish,digest){obj(input);if(input.schema!=='ristolab.dish-workspace/1'||input.purpose!=='internal_draft_not_publication')fail();const expected=identity(dish,digest),actual=obj(input.identity);for(const k of Object.keys(expected))if(actual[k]!==expected[k])fail();const state=cleanState(input.state);for(const l of langs)state.communication.texts[l].reviewed=false;invalidateTraining(state.training);state.handoff.include=false;return state}
