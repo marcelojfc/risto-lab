@@ -16,3 +16,10 @@ test('C6.1 multiple restaurants: new empty archive, independent data, persisted 
  await page.locator('#language').selectOption('es');await saved();await expect(page.locator('#newVenue')).toHaveText('Nueva actividad');await page.locator('#language').selectOption('en');await saved();await expect(page.locator('#newVenue')).toHaveText('New restaurant');
  expect(errors).toEqual([]);
 });
+
+test('C6.1 legacy single workspace migration preserves existing records and mobile header',async({page})=>{
+ await page.goto(root);await expect(page.locator('#storageStatus')).toHaveAttribute('data-state','persisted');
+ await page.evaluate("new Promise((resolve,reject)=>{const tx=db.transaction('workspace','readwrite');tx.objectStore('workspace').delete(VENUE_INDEX);tx.oncomplete=resolve;tx.onabort=reject;})");await page.reload();await expect(page.locator('#storageStatus')).toHaveAttribute('data-state','persisted');
+ await page.locator('#newVenue').click();await page.locator('#newVenueName').fill('Nuovo locale');await page.locator('#venueForm button[type=submit]').click();await expect(page.locator('#drawer')).not.toBeVisible();await expect(page.locator('#venue option[value=current]')).toHaveCount(1);await page.locator('#venue').selectOption('current');await expect(page.locator('#venue')).toHaveValue('current');expect(await page.evaluate('s.rows.length')).toBe(8);
+ for(const width of [360,390,768,1024,1440]){await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.locator('#newVenue')).toBeVisible()}
+});
