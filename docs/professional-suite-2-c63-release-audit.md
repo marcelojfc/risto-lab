@@ -1,0 +1,8 @@
+# C6.3 — Release candidate operational audit
+C6.2 exact head 4704882b: UX 47859333586 SUCCESS, 44 passed, 1 skipped; clean restaurant UI cycle passed. Full-site 47859333519 and release 47859333950 SUCCESS. No human UAT recorded.
+
+## Findings and corrections
+1. HIGH — archive validation failure could be followed by a generic field completion calling statusStorage('persisted'), creating a misleading saved indication. Source: autosave catch and field onchange. Added explicit archiveInvalid latch; drops unvalidated queued state, refuses persisted label until a valid payload has been validated and written. Already-running previous valid transaction may complete, but cannot certify invalid latest state. Added fault injection regression (invalid supplier reference, error persists, correction, actual write and reload).
+2. MEDIUM — period margins recompute using current recipe costs, not historical dated purchase costs. Existing C6.2 intentionally tests this. Added explicit three-language basis note in Home, Sales and Excel report. No calculation or storage schema change. Historical cost snapshots remain out of scope and must not be represented as implemented.
+3. OPEN — one active period/category, local browser archive only; no cloud sync or historical cost ledger. UAT unlisted URL is public, fictional data only. No human or physical-device acceptance; no general accessibility certification. No new functions.
+Source JavaScript parse check executed. Fresh C6.3 CI pending. No production changes until exact gate. Human UAT 0/3–4. Final 2.0 release remains blocked by original brief acceptance.

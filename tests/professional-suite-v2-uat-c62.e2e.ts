@@ -45,3 +45,20 @@ test('C6.2 clean restaurant: complete operational cycle using visible controls',
  await page.locator('#venue').selectOption(venue);await expect(page.locator('#homeFood')).toHaveText('15%');await saved();await nav(7);await expect(page.locator('#menuPreview')).toContainText('Descrizione esclusivamente fittizia');
  expect(errors).toEqual([]);
 });
+
+test('C6.3 estimated cost basis and failed archive validation never report saved',async({page})=>{
+ await page.goto(root);const status=page.locator('#storageStatus');await expect(status).toHaveAttribute('data-state','persisted');
+ await expect(page.locator('#homeCostBasis')).toContainText('Non è un consuntivo storico');await page.locator('[data-module="5"]').click();await expect(page.locator('#salesCostBasis')).toContainText('costi ingredienti attuali');
+ await page.locator('[data-module="3"]').click();const before=await page.evaluate('catalog.products[0].supplierId');const revisionBefore=await page.evaluate('revision');
+ // Fault injection: a dangling supplier reference cannot pass the archive schema. Use the actual field commit to trigger autosave.
+ await page.evaluate("catalog.products[0].supplierId='missing-supplier-test'");
+ await page.locator('#packPrice').fill('21');await page.locator('#packPrice').blur();await expect(status).toHaveAttribute('data-state','storageError');
+ expect(await page.evaluate('archiveInvalid')).toBe(true);expect(await page.evaluate('revision')).toBe(revisionBefore);
+ await page.evaluate("statusStorage('persisted')");await expect(status).toHaveAttribute('data-state','storageError');
+ await page.evaluate(v=>{(window as any).__restoreSupplier=v},before);
+ await page.evaluate("catalog.products[0].supplierId=window.__restoreSupplier");
+ await page.locator('#packPrice').fill('22');await page.locator('#packPrice').blur();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('archiveInvalid')).toBe(false);expect(await page.evaluate('revision')).toBeGreaterThan(revisionBefore);
+ await page.reload();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('catalog.products[0].price')).toBe(22);
+ await page.locator('#language').selectOption('es');await expect(status).toHaveAttribute('data-state','persisted');await expect(page.locator('#homeCostBasis')).toContainText('No es un cierre histórico');
+ await page.locator('#language').selectOption('en');await expect(status).toHaveAttribute('data-state','persisted');await expect(page.locator('#homeCostBasis')).toContainText('Not a historical actual-cost statement');
+});
