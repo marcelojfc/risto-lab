@@ -1,0 +1,10 @@
+import {test,expect} from '@playwright/test';
+const root='http://127.0.0.1:4330/risto-lab/instructor/professional-suite-v2/design-system/';
+test('C2 design system: languages, navigation, filters and in-memory sample price',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.setViewportSize({width:1440,height:900});await page.goto(root);
+ await expect(page.locator('#rows tr')).toHaveCount(8);
+ for(const lang of ['it','es','en']){await page.locator('#language').selectOption(lang);await expect(page.locator('html')).toHaveAttribute('lang',lang);for(let i=0;i<10;i++){await page.locator('[data-module="'+i+'"]').click();await expect(page.locator('[data-module="'+i+'"]')).toHaveAttribute('aria-current','page');if(i===0)await expect(page.locator('#lab')).toBeVisible();else await expect(page.locator('#pending')).toBeVisible()}}
+ await page.locator('[data-module="0"]').click();await page.locator('#language').selectOption('it');await page.locator('#category').selectOption('first');await expect(page.locator('#rows tr')).toHaveCount(4);await page.locator('#state').selectOption('bad');await expect(page.locator('#rows tr')).toHaveCount(1);await page.locator('#state').selectOption('all');await page.locator('#category').selectOption('all');await page.locator('#dishSearch').fill('Carbonara');await page.locator('#rows button').click();await expect(page.locator('#drawer')).toBeVisible();await page.locator('#drawer input').fill('14');await page.locator('#drawer form button').click();await expect(page.locator('#drawer')).toBeHidden();await expect(page.locator('#sales')).toContainText('2.520,00');await page.locator('#dishSearch').fill('');
+ for(const width of [360,390,768,1024,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if(width<=760){await page.locator('#hamb').click();await expect(page.locator('#sidebar')).toBeVisible();await page.locator('[data-module="5"]').click();await expect(page.locator('#sidebar')).toBeHidden();await page.locator('#return').click()}}expect(errors).toEqual([]);
+});
