@@ -8,7 +8,7 @@ test('all dashboard cards show three actions and real import/export formats',asy
 });
 test('six report selectors load, and Menu Design retains its gate',async({page})=>{
  for(const path of ['recipe-manager','supplier-manager','food-cost-calculator','menu-engineering-dashboard','menu-design-studio','restaurant-simulator']){
-  await page.goto(root+'/instructor/'+path+'/');await expect(page.locator('.rl-report-export')).toBeVisible();
+  await page.goto(root+'/instructor/'+path+'/');if(path==='menu-engineering-dashboard'){await expect(page.locator('.rl-report-export')).toBeHidden();await page.locator('#demo').click();await page.locator('[data-area=reports]').click()}await expect(page.locator('.rl-report-export')).toBeVisible();
   if(path==='menu-design-studio'){await page.locator('#demo').click();await expect(page.locator('.rl-report-download')).toBeDisabled()}
  }
 });
@@ -37,7 +37,7 @@ test('recipe and supplier produce reports from actual workspace data',async({pag
 });
 test('food cost and menu engineering export current calculated results',async({page})=>{
  await page.goto(root+'/instructor/food-cost-calculator/');await page.locator('#demo').click();await reportFiles(page,'risto-lab-food-cost-report','DEMO-ROMA','Nessuna certificazione contabile');await page.locator('#price').fill('15');await expect(page.locator('.rl-report-download')).toBeDisabled();
- await page.goto(root+'/instructor/menu-engineering-dashboard/');await page.locator('#demo').click();await page.locator('#calculate').click();for(const ext of ['xlsx','docx']){const pending=page.waitForEvent('download');await page.locator('[data-report-format='+ext+']').click();const d=await pending;expect(d.suggestedFilename()).toBe('risto-lab-menu-analysis.'+ext);const file=await d.path();if(!file)throw Error('Missing report');const raw=(await readFile(file)).toString('utf8');for(const v of ['Star','simulation=true','Plowhorse','Puzzle','Dog','Carbonara','classification','star'])expect(raw).toContain(v)}await page.locator('#rows [data-field=sold]').first().fill('');await expect(page.locator('[data-report-format=xlsx]')).toBeDisabled();
+ await page.goto(root+'/instructor/menu-engineering-dashboard/');await page.locator('#fullWorkspace').click();await page.locator('#demo').click();await page.locator('#calculate').click();for(const ext of ['xlsx','docx']){const pending=page.waitForEvent('download');await page.locator('[data-report-format='+ext+']').click();const d=await pending;expect(d.suggestedFilename()).toBe('risto-lab-menu-analysis.'+ext);const file=await d.path();if(!file)throw Error('Missing report');const raw=(await readFile(file)).toString('utf8');for(const v of ['Star','SIMULAZIONE','Plowhorse','Puzzle','Dog','Carbonara','Riepilogo economico','Costo ingredienti totale','Priorità di intervento'])expect(raw).toContain(v)}await page.locator('#rows [data-field=sold]').first().fill('');await expect(page.locator('[data-report-format=xlsx]')).toBeDisabled();
 });
 test('allergen Markdown preserves acknowledgement, possible codes and warnings',async({page})=>{
  await page.goto(root+'/instructor/menu-engineering/matrice-allergeni/');await page.locator('[data-l=it]').click();await page.locator('#file').setInputFiles({name:'test-SIMULACION.csv',mimeType:'text/csv',buffer:Buffer.from('Plato,Ingredientes\nMerluza,"merluza, harina de trigo, mantequilla"\n')});await expect(page.locator('#tb tr .code-summary strong')).toHaveText('1, 4, 7');
