@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+const root='http://127.0.0.1:4330/risto-lab/instructor/professional-suite-v2-uat/';
+const input=(value:any)=>({name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});
+test('T08: explicit venue identity, full snapshot isolation and durable restore',async({page})=>{
+ test.setTimeout(60000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.goto(root);
+ const status=page.locator('#storageStatus');const saved=async()=>await expect(status).toHaveAttribute('data-state','persisted');
+ const nav=async(i:number)=>await page.locator('[data-module="'+i+'"]').click();
+ const create=async(name:string)=>{await page.locator('#newVenue').click();await page.locator('#newVenueName').fill(name);await page.locator('#venueForm button[type=submit]').click();await expect(page.locator('#drawer')).not.toBeVisible();await saved();return await page.locator('#venue').inputValue()};
+ const snapshot=()=>page.evaluate<string>('JSON.stringify(statePayload())');
+ await saved();const demo=await page.locator('#venue').inputValue(),demoState=await snapshot();
+ const a=await create('T08 Aurora');await nav(1);await page.locator('#primary').click();await page.locator('#recipeDishName').fill('Piatto T08');await page.locator('#recipeDishName').blur();await saved();
+ await nav(7);await page.locator('#menuTitle').fill('Carta Aurora');await page.locator('#menuTitle').blur();await saved();
+ await nav(6);await page.locator('#sc-0-scTicket').fill('25');await page.locator('#sc-0-scTicket').blur();await saved();
+ await nav(8);const download=page.waitForEvent('download');await page.locator('#moduleBody button').filter({hasText:'Scarica una copia dei tuoi dati'}).click();const file=await (await download).path();const copy=JSON.parse(await readFile(file,'utf8'));expect(copy.copyIdentity.key).toBe(a);expect(copy.copyIdentity.schema).toBe('ristolab.venue-copy/1');expect(copy.c5.menu.title).toBe('Carta Aurora');expect(copy.c5.scenarios[0].scTicket).toBe(25);
+ const b=await create('T08 Luna');const before=await snapshot(),rev=await page.evaluate<number>('revision');await nav(8);
+ await page.locator('#restoreFile').setInputFiles(input(copy));await expect(page.locator('#toast')).toContainText('Copia di un’altra attività');await saved();expect(await snapshot()).toBe(before);expect(await page.evaluate<number>('revision')).toBe(rev);
+ const legacy={...copy};delete legacy.copyIdentity;await page.locator('#restoreFile').setInputFiles(input(legacy));await expect(page.locator('#toast')).toContainText('Copia di un’altra attività');expect(await snapshot()).toBe(before);
+ await page.locator('#venue').selectOption(a);await expect(page.locator('#venue')).toHaveValue(a);await saved();
+ await nav(7);await page.locator('#menuTitle').fill('Carta modificata');await page.locator('#menuTitle').blur();await saved();
+ await nav(8);await page.locator('#restoreFile').setInputFiles(input(copy));await expect(page.locator('#toast')).toHaveText('Copia ripristinata.');await saved();
+ expect(await page.evaluate('c5.menu.title')).toBe('Carta Aurora');expect(await page.evaluate('c5.scenarios[0].scTicket')).toBe(25);
+ await page.reload();await saved();await expect(page.locator('#venue')).toHaveValue(a);expect(await page.evaluate('c5.menu.title')).toBe('Carta Aurora');
+ await page.locator('#venue').selectOption(b);await expect(page.locator('#venue')).toHaveValue(b);await saved();expect(await snapshot()).toBe(before);
+ await page.locator('#venue').selectOption(demo);await expect(page.locator('#venue')).toHaveValue(demo);await saved();expect(await snapshot()).toBe(demoState);expect(errors).toEqual([]);
+});
+test('T08: failed durable restore leaves visible and persisted values unchanged',async({page})=>{
+ await page.goto(root);const status=page.locator('#storageStatus');await expect(status).toHaveAttribute('data-state','persisted');page.on('dialog',d=>d.accept());
+ const before=await page.evaluate<string>('JSON.stringify(statePayload())'),rev=await page.evaluate<number>('revision');const copy=JSON.parse(before);copy.products[0].price=999;
+ await page.locator('[data-module="8"]').click();await page.evaluate("writeDb=()=>Promise.reject(Error('storageError'))");
+ await page.locator('#restoreFile').setInputFiles(input(copy));await expect(status).toHaveAttribute('data-state','storageError');
+ expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);expect(await page.evaluate<number>('revision')).toBe(rev);
+ await page.reload();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);
+});
