@@ -1,0 +1,2 @@
+# Official Professional Suite entry
+T10 validated: 55 browser tests, one pre-existing skip, no failures. Main entry to integrated 2.0 candidate appears above seven preserved 1.0 tool cards. Current domain uses existing UAT path and IndexedDB namespace without copying or migrating data; native return link. Candidate only, fictional data and human acceptance pending, no commercial certification. No forced redirect, no automatic 1.0 data migration. Browser test validates entry and legacy access and actual navigation, T10 actions and return.
