@@ -304,9 +304,9 @@ const renderRecipeC4=renderRecipe;renderRecipe=function(costMode=false){renderRe
  historyRows:['Dettaglio piatti e fonti','Detalle de platos y fuentes','Dish details and sources'],
  historyNoOverwrite:['Il ripristino di una copia precedente sostituisce anche lo storico. Le copie non sono firmate o cifrate.','Restaurar una copia anterior sustituye también el historial. Las copias no están firmadas ni cifradas.','Restoring an older backup also replaces history. Copies are not signed or encrypted.'],
  portableTitle:['Recupera su questo dispositivo','Recuperar en este dispositivo','Recover on this device'],
- portableHelp:['Importa una copia di un’attività come nuova attività locale, con un nome distinto. Nessuna sovrascrittura o sincronizzazione. Usa solo dati fittizi.','Importa una copia como nueva actividad local, con nombre distinto. Sin sobrescritura ni sincronización. Usa solo datos ficticios.','Import a copy as a new local business, with a distinct name. No overwrite or sync. Fictional data only.'],
+ portableHelp:['Importa una copia di un’attività come nuova attività locale, con un nome distinto. Nessuna sovrascrittura o sincronizzazione. Le verifiche allergeniche dei piatti devono essere ripetute nel locale recuperato. Usa solo dati fittizi.','Importa una copia como nueva actividad local, con nombre distinto. Sin sobrescritura ni sincronización. Repite las verificaciones de alérgenos de los platos en el local recuperado. Usa solo datos ficticios.','Import a copy as a new local business, with a distinct name. No overwrite or sync. Dish allergen reviews must be repeated in the recovered business. Fictional data only.'],
  portableName:['Nome della nuova attività recuperata','Nombre de la nueva actividad recuperada','Name of recovered new business'],
- portableConfirm:['Creare una nuova attività dalla copia? Nessun archivio esistente sarà sostituito.','¿Crear una nueva actividad desde la copia? No se sustituirá ningún archivo existente.','Create a new business from the copy? No existing archive will be replaced.'],
+ portableConfirm:['Creare una nuova attività dalla copia? Nessun archivio esistente sarà sostituito. Le verifiche allergeniche dei piatti torneranno da eseguire.','¿Crear una nueva actividad desde la copia? No se sustituirá ningún archivo existente. Habrá que repetir las verificaciones de alérgenos de los platos.','Create a new business from the copy? No existing archive will be replaced. Dish allergen reviews must be repeated.'],
  portableSaved:['Attività recuperata come nuovo archivio locale.','Actividad recuperada como nuevo archivo local.','Business recovered as a new local archive.'],
  portableInvalid:['Copia incompatibile. Per il recupero usa una copia identificata di un’attività non demo.','Copia incompatible. Usa una copia identificada de una actividad no demo.','Incompatible copy. Use an identified backup of a non-demo business.']
  };for(const [k,v] of Object.entries(t10Words))['it','es','en'].forEach((l,i)=>dict[l][k]=v[i]);
@@ -372,7 +372,7 @@ const renderRecipeC4=renderRecipe;renderRecipe=function(costMode=false){renderRe
    const name=prompt(T('portableName'),v.venue.name);if(name===null)return;
    const trimmed=name.trim();if(!trimmed||trimmed.length>120||venueIndex.some(y=>y.name.trim().toLocaleLowerCase()===trimmed.toLocaleLowerCase()))throw Error('venueExisting');
    if(!confirm(T('portableConfirm')+'\n'+v.venue.name+' → '+trimmed))return;
-   delete v.copyIdentity;v.venue.name=trimmed;decodeState(v);
+   delete v.copyIdentity;v.venue.name=trimmed;if(v.c5)v.c5.reviews=[];decodeState(v);
    const key='venue-'+uid(),rev=await writeDb(v,0,key);activateVenue(key,{payload:v,revision:rev},venueIndex);notify(T('portableSaved'));
   }catch(e){notify(T(['restoreNotReady','portableInvalid','venueExisting','venueLimit'].includes(e.message)?e.message:'copyError'))}
   finally{venueLock(false)}
