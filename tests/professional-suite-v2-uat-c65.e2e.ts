@@ -11,7 +11,7 @@ test('C6.5 archive rejects corrupted copies and refuses switch or false restore 
  // Fault injection simulates a failed durable write; no actual workspace file is damaged.
  await page.evaluate("writeDb=()=>Promise.reject(Error('storageError'))");
  await page.locator('#restoreFile').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(saved)});
- await expect(status).toHaveAttribute('data-state','storageError');await expect(page.locator('#toast')).toContainText('Non salvato');expect(await page.evaluate('dirty')).toBe(true);
+ await expect(status).toHaveAttribute('data-state','storageError');await expect(page.locator('#toast')).toContainText('Non salvato');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(saved);
  await page.locator('#newVenue').click();await page.locator('#newVenueName').fill('Should not be created');await page.locator('#venueForm button[type=submit]').click();await expect(page.locator('.venue-error')).not.toBeEmpty();expect(await page.locator('#venue').inputValue()).toBe(venue);
  await page.locator('#close').click();await page.reload();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(saved);
 });
