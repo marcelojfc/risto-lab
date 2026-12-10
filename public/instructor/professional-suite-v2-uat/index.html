@@ -27,8 +27,8 @@
 <section id="salesPage" hidden><p id="reportContext" class="meta print-context"></p><p class="meta" data-t="currentCostBasis" id="salesCostBasis"></p><div class="entry-bar"><button id="load" data-t="upload"></button><button id="template" data-t="template"></button><button id="manual" data-t="manual"></button><button id="example" data-t="tryExample"></button><input id="file" type="file" accept=".xlsx" hidden><span id="fileStatus" role="status"></span></div><div class="card filter-card"><div class="metadata"><label><span data-t="from"></span><input id="start" type="date"></label><label><span data-t="to"></span><input id="end" type="date"></label><label><span data-t="category"></span><input id="category" maxlength="300"></label><label><span data-t="source"></span><input id="source" maxlength="500"></label></div><label class="checkline"><input id="complete" type="checkbox"><span data-t="confirmComplete"></span></label><p class="meta" id="analysisStatus" role="status"></p></div>
 <div class="cards" id="salesKpis"><article class="card"><div class="eyebrow" data-t="analyzed"></div><div class="metric" id="nDishes">—</div><div class="meta" id="portionCount"></div></article><article class="card"><div class="eyebrow" data-t="netSales"></div><div class="metric" id="salesValue">—</div><div class="meta" data-t="salesHint"></div></article><article class="card"><div class="eyebrow" data-t="avg"></div><div class="metric" id="avgValue">—</div><div class="meta" id="marginValue"></div></article></div>
 <div class="grid sales-grid"><article class="card"><h2 data-t="matrix"></h2><p data-t="matrixHint"></p><svg class="viz" id="matrix" viewBox="0 0 560 300" aria-label=""></svg><p class="meta" id="thresholds"></p><div id="matrixKey" class="matrix-key"></div></article><article class="card monday"><h2 data-t="monday"></h2><p data-t="mondayHint"></p><div id="priorities"></div></article></div><div id="classCards" class="classcards"></div>
-<section class="card tablecard"><div class="tablehead"><div><h2 data-t="register"></h2><p data-t="registerHint2"></p></div><button id="add" data-t="add"></button></div><div class="tools"><label><span data-t="search"></span><input id="dishSearch" type="search"></label><label><span data-t="group"></span><select id="group"></select></label><label class="checkline"><input id="missingOnly" type="checkbox"><span data-t="onlyMissing"></span></label><button id="clear" data-t="clear"></button></div><div class="tablewrap" tabindex="0"><table class="edit-table"><thead><tr><th data-t="dish"></th><th data-t="portions"></th><th data-t="price"></th><th data-t="cost"></th><th data-t="unitMargin"></th><th data-t="group"></th><th data-t="action"></th></tr></thead><tbody id="salesRows"></tbody></table></div><p class="meta" id="tableCount" role="status"></p><div class="table-actions"><button id="report" data-t="report"></button><button id="pdf" data-t="pdf"></button><button id="controls"></button></div></section>
-</section><section id="modulePage" hidden><p id="deviceInfo" class="meta"></p><input type="file" id="restoreFile" hidden accept=".json,application/json"><div id="moduleBody"></div></section><section id="pending" class="card placeholder" hidden><h2 id="pendingTitle"></h2><p id="pendingText"></p><button id="return" data-t="returnHome"></button></section>
+<section class="card tablecard"><div class="tablehead"><div><h2 data-t="register"></h2><p data-t="registerHint2"></p></div><button id="add" data-t="add"></button></div><div class="tools"><label><span data-t="search"></span><input id="dishSearch" type="search"></label><label><span data-t="group"></span><select id="group"></select></label><label class="checkline"><input id="missingOnly" type="checkbox"><span data-t="onlyMissing"></span></label><button id="clear" data-t="clear"></button></div><div class="tablewrap" tabindex="0"><table class="edit-table"><thead><tr><th data-t="dish"></th><th data-t="portions"></th><th data-t="price"></th><th data-t="cost"></th><th data-t="unitMargin"></th><th data-t="group"></th><th data-t="action"></th></tr></thead><tbody id="salesRows"></tbody></table></div><p class="meta" id="tableCount" role="status"></p><div class="table-actions"><button id="report" data-t="report"></button><button type="button" id="historyOpen" data-t="historyTitle"></button><button id="pdf" data-t="pdf"></button><button id="controls"></button></div></section>
+</section><section id="modulePage" hidden><p id="deviceInfo" class="meta"></p><input type="file" id="restoreFile" hidden accept=".json,application/json"><input type="file" id="portableFile" hidden accept=".json,application/json"><div id="moduleBody"></div></section><section id="pending" class="card placeholder" hidden><h2 id="pendingTitle"></h2><p id="pendingText"></p><button id="return" data-t="returnHome"></button></section>
 <footer class="footer"><span data-t="disclaimer"></span> · <button data-info="privacy" data-t="privacy"></button><button data-info="ai" data-t="ai"></button><button data-info="legal" data-t="legal"></button></footer></main></div><dialog id="drawer" aria-labelledby="drawerTitle"><button class="close" id="close" data-t="close"></button><h2 id="drawerTitle"></h2><div id="drawerBody"></div></dialog><div class="notice" id="toast" role="status" hidden></div><script>
 const dict={
 it:{skip:'Vai al contenuto',menu:'Menu',venue:'Locale',search:'Cerca un piatto',local:'◉ Dati di prova · locali',milestone:'C2 · Design System · Versione di prova',title:'Il mio ristorante',desc:'Componenti e struttura della nuova Professional Suite',example:'Stai guardando un esempio',exampleDesc:'Bistro Ave è un locale immaginario',own:'Usa i tuoi dati',period:'Periodo',category:'Categoria',state:'Stato',all:'Tutti',nov:'Novembre 2026',oct:'Ottobre 2026',first:'Primi',second:'Secondi',ok:'Completo',warn:'Da verificare',bad:'Da completare',sales:'Vendite nette',salesHint:'Prezzi senza IVA',margin:'Margine dopo gli ingredienti',marginHint:'Non è utile netto',unitMargin:'Margine per porzione',food:'Food cost',foodHint:'Costo ingredienti / vendite nette',trend:'Andamento del food cost',trendHint:'Serie mensile fittizia · intero locale',complete:'Dati completi',completeHint:'Piatti con informazioni complete nel campione',compare:'Margine per piatto',compareHint:'Confronto economico del campione filtrato',next:'PROSSIMO PASSO',details:'Apri il piatto',register:'Registro dei piatti',registerHint:'Esempi di tabella, ricerca e stati operativi',dish:'Piatto',portions:'Porzioni',price:'Prezzo netto',cost:'Costo ingredienti',action:'Azione',empty:'Nessun piatto corrisponde. Modifica i filtri.',scrollHint:'Scorri la tabella per vedere tutte le colonne.',gauge:'Indicatore food cost',gaugeHint:'Confronto con l’obiettivo dimostrativo del 35%',palette:'Componenti e palette',paletteHint:'Token cromatici, stati e controlli',disabled:'Non disponibile',notify:'Prova notifica',disclaimer:'Strumento didattico: verifica i risultati con un professionista.',privacy:'Privacy',ai:'Trasparenza AI',legal:'Note legali',close:'Chiudi',return:'Torna al design system',open:'Apri',primary:'Apri il prossimo passo',profile:'Profilo di esempio',profileText:'Bistro Ave · nessun account reale o autenticazione in C2.',privacyText:'Questa anteprima usa solo dati fittizi in memoria. Nessun dato viene inviato a server. Il salvataggio automatico sarà introdotto in C4.',aiText:'Questa anteprima non utilizza IA per generare risultati: calcoli e componenti dimostrativi sono deterministici.',legalText:'Prototipo didattico. Non utilizzare come documentazione contabile o allergenica validata.',ownText:'L’inserimento dei dati reali sarà disponibile nei moduli successivi. In C2 puoi verificare i componenti con dati di prova.',edit:'Prezzo di prova (€)',apply:'Aggiorna esempio',saved:'Modifica di prova applicata in memoria. Nessun salvataggio permanente.',todo:'Verifica costo e documentazione',todoText:'Il piatto selezionato richiede un controllo. Apri la scheda e prova la modifica.',ready:'Nessun dato incompleto',readyText:'Nel campione visualizzato non risultano dati da completare.',review:'Controlla le informazioni',pending:'Modulo previsto nelle prossime fasi',pendingText:'La navigazione è già funzionante. Il contenuto operativo e il collegamento ai dati saranno realizzati nel traguardo previsto.',groups:['Inizio','Cucina','Acquisti','Numeri','Carta','Fondo'],modules:['Il mio ristorante','Ricettario','Allergeni','Prodotti e fornitori','Costi dei piatti','Vendite e margini','Scenari','Carta del menu','Impostazioni','Esporta']},
@@ -148,7 +148,7 @@ $('restoreFile').onchange=async e=>{
  }finally{restoreReading=restoreBusy=false;document.querySelector('.layout').inert=false;document.querySelector('.top').inert=false}
 };
 
-window.addEventListener('beforeunload',e=>{if(restoreBusy||pendingField||saving||queued||archiveInvalid||storageBlocked&&dirty){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(restoreBusy||venueBusy||historyBusy||pendingField||saving||queued||archiveInvalid||storageBlocked&&dirty){e.preventDefault();e.returnValue=''}});
 async function bootC4(){document.querySelector('.layout').inert=true;document.querySelector('.top').inert=true;statusStorage('opening');try{db=await openDb();db.onversionchange=()=>{db.close();storageBlocked=true;statusStorage('storageError')};const record=await readDb();if(record){if(!Number.isSafeInteger(record.revision)||record.revision<1)throw Error('restoreFailed');applyState(record.payload);revision=record.revision;statusStorage('persisted')}else{syncCosts();statusStorage('saving')}}catch(e){storageBlocked=true;statusStorage('storageError');notify(T('restoreFailed'))}finally{booted=true;document.querySelector('.layout').inert=false;document.querySelector('.top').inert=false;render();if(!storageBlocked&&!revision)autosave()}}
 // C5: shared archive extension; C4 archives remain readable.
 const c5words={
@@ -255,7 +255,7 @@ const renderRecipeC4=renderRecipe;renderRecipe=function(costMode=false){renderRe
  const t08Words={
  restoreNotReady:['Prima di ripristinare, attendi il salvataggio o risolvi il problema dell’archivio.','Antes de restaurar, espera a que se guarde o resuelve el problema del archivo.','Before restoring, wait for saving or resolve the archive issue.'],
  copyWrongVenue:['Copia di un’altra attività. Nessun dato sostituito: seleziona l’attività di origine.','Copia de otra actividad. No se han sustituido datos: selecciona la actividad de origen.','Copy belongs to another restaurant. No data replaced: select the source restaurant.'],
- restoreNamed:['Ripristinare questa copia al posto dei dati dell’attività selezionata? L’operazione sostituisce ricette, acquisti, vendite, allergeni, menu e scenari.','¿Restaurar esta copia en lugar de los datos de la actividad seleccionada? Se sustituyen recetas, compras, ventas, alérgenos, carta y escenarios.','Restore this copy in place of the selected restaurant’s data? This replaces recipes, purchases, sales, allergens, menu and scenarios.'],
+ restoreNamed:['Ripristinare questa copia al posto dei dati dell’attività selezionata? L’operazione sostituisce ricette, acquisti, vendite, allergeni, menu, scenari e storico delle valutazioni.','¿Restaurar esta copia en lugar de los datos de la actividad seleccionada? Se sustituyen recetas, compras, ventas, alérgenos, carta, escenarios e historial de valoraciones.','Restore this copy in place of the selected restaurant’s data? This replaces recipes, purchases, sales, allergens, menu, scenarios and valuation history.'],
  copySourceName:['Origine della copia','Origen de la copia','Copy source'],
  copyTargetName:['Attività da ripristinare','Actividad a restaurar','Restaurant to restore']
  };for(const [k,v] of Object.entries(t08Words))['it','es','en'].forEach((l,i)=>dict[l][k]=v[i]);
@@ -286,6 +286,97 @@ const renderRecipeC4=renderRecipe;renderRecipe=function(costMode=false){renderRe
   if(kind==='scenarios')rows.push([T('scAssumption')]);
   return ['Contesto',rows];
  }
+
+ // T10 — frozen current-cost valuations, isolated by the same workspace transaction.
+ const t10Words={
+ historyTitle:['Storico valutazioni','Historial de valoraciones','Valuation history'],
+ historyHelp:['Conserva una fotografia dei risultati e dei costi disponibili oggi. Non è un consuntivo storico né un registro contabile. Le variazioni successive non modificano le valutazioni salvate.','Conserva una fotografía de resultados y costes disponibles hoy. No es un cierre histórico ni un registro contable. Los cambios posteriores no modifican las valoraciones guardadas.','Keep a snapshot of results and costs available today. This is not a historical actual-cost close or accounting ledger. Later changes do not modify saved valuations.'],
+ historyCapture:['Salva valutazione corrente','Guardar valoración actual','Save current valuation'],
+ historySaved:['Valutazione salvata','Valoración guardada','Valuation saved'],
+ historyUnavailable:['Completa il periodo, la fonte delle vendite, i costi e le relative fonti; attendi il salvataggio.','Completa periodo, fuente de ventas, costes y fuentes; espera al guardado.','Complete period, sales source, costs and their sources; wait for saving.'],
+ historyNone:['Nessuna valutazione salvata.','Sin valoraciones guardadas.','No saved valuations.'],
+ historyLimit:['Limite di 40 valutazioni raggiunto. Conserva una copia dei dati.','Límite de 40 valoraciones alcanzado. Conserva una copia de datos.','40 valuation limit reached. Keep a data backup.'],
+ historyDuplicate:['Valutazione identica già presente.','Ya existe una valoración idéntica.','Identical valuation already exists.'],
+ historyConfirm:['Conservare questa valutazione a costi correnti?','¿Conservar esta valoración con costes actuales?','Keep this current-cost valuation?'],
+ historyExport:['Scarica storico Excel','Descargar historial Excel','Download history Excel'],
+ historyBasis:['Stima a costi disponibili al momento del salvataggio','Estimación con costes disponibles al guardar','Estimate using costs available when saved'],
+ historySnapshot:['Valutazione salvata (UTC)','Valoración guardada (UTC)','Saved valuation (UTC)'],
+ historyRows:['Dettaglio piatti e fonti','Detalle de platos y fuentes','Dish details and sources'],
+ historyNoOverwrite:['Il ripristino di una copia precedente sostituisce anche lo storico. Le copie non sono firmate o cifrate.','Restaurar una copia anterior sustituye también el historial. Las copias no están firmadas ni cifradas.','Restoring an older backup also replaces history. Copies are not signed or encrypted.'],
+ portableTitle:['Recupera su questo dispositivo','Recuperar en este dispositivo','Recover on this device'],
+ portableHelp:['Importa una copia di un’attività come nuova attività locale, con un nome distinto. Nessuna sovrascrittura o sincronizzazione. Le verifiche allergeniche dei piatti devono essere ripetute nel locale recuperato. Usa solo dati fittizi.','Importa una copia como nueva actividad local, con nombre distinto. Sin sobrescritura ni sincronización. Repite las verificaciones de alérgenos de los platos en el local recuperado. Usa solo datos ficticios.','Import a copy as a new local business, with a distinct name. No overwrite or sync. Dish allergen reviews must be repeated in the recovered business. Fictional data only.'],
+ portableName:['Nome della nuova attività recuperata','Nombre de la nueva actividad recuperada','Name of recovered new business'],
+ portableConfirm:['Creare una nuova attività dalla copia? Nessun archivio esistente sarà sostituito. Le verifiche allergeniche dei piatti torneranno da eseguire.','¿Crear una nueva actividad desde la copia? No se sustituirá ningún archivo existente. Habrá que repetir las verificaciones de alérgenos de los platos.','Create a new business from the copy? No existing archive will be replaced. Dish allergen reviews must be repeated.'],
+ portableSaved:['Attività recuperata come nuovo archivio locale.','Actividad recuperada como nuevo archivo local.','Business recovered as a new local archive.'],
+ portableInvalid:['Copia incompatibile. Per il recupero usa una copia identificata di un’attività non demo.','Copia incompatible. Usa una copia identificada de una actividad no demo.','Incompatible copy. Use an identified backup of a non-demo business.']
+ };for(const [k,v] of Object.entries(t10Words))['it','es','en'].forEach((l,i)=>dict[l][k]=v[i]);
+ let valuations=[],historyBusy=false;
+ const textBound=(v,n)=>typeof v==='string'&&v.length<=n;
+ function validateValuations(v){
+  if(v===undefined)return [];
+  const need=x=>{if(!x)throw Error('copyError')};
+  need(Array.isArray(v)&&v.length<=40);
+  need(v.every(x=>x&&textBound(x.id,200)&&x.id&&textBound(x.at,24)&&Number.isFinite(Date.parse(x.at))&&new Date(x.at).toISOString()===x.at&&Number.isSafeInteger(x.revision)&&x.revision>=1&&textBound(x.venue,300)&&date(x.start)&&date(x.end)&&x.start<=x.end&&textBound(x.category,300)&&x.category.trim()&&textBound(x.source,500)&&x.source.trim()&&typeof x.simulation==='boolean'&&Array.isArray(x.rows)&&x.rows.length>0&&x.rows.length<=500));
+  need(new Set(v.map(x=>x.id)).size===v.length);
+  for(const x of v){need(x.rows.every(r=>r&&textBound(r.id,200)&&r.id&&textBound(r.name,300)&&r.name.trim()&&textBound(r.recipeId,200)&&textBound(r.reference,500)&&r.reference.trim()&&valid(r.sold,true)&&valid(r.net)&&valid(r.cost)));need(new Set(x.rows.map(r=>r.id)).size===x.rows.length);need(x.rows.some(r=>r.sold>0));}
+  return clone(v);
+ }
+ const t10Decode=decodeState,t10Payload=statePayload,t10Apply=applyState;
+ decodeState=function(v){const x=t10Decode(v);validateValuations(v.valuations);return x};
+ statePayload=function(){const v=t10Payload();if(valuations.length)v.valuations=validateValuations(valuations);if(new Blob([JSON.stringify(v)]).size>8*1024*1024)throw Error('copyError');return v};
+ applyState=function(v){const h=validateValuations(v.valuations);t10Apply(v);valuations=h};
+ function historyTotals(x){let revenue=0,cost=0,total=0;for(const r of x.rows){total+=r.sold;revenue+=r.sold*r.net;cost+=r.sold*r.cost}return {revenue,cost,total,margin:revenue-cost,food:revenue?cost/revenue*100:null}}
+ function historyComparable(x){return JSON.stringify([x.start,x.end,x.category,x.source,x.simulation,x.rows])}
+ function historySnapshot(){
+  const c=calculate();if(!c.result||c.warnings.length||!s.salesReference.trim())throw Error('historyUnavailable');
+  return {id:uid(),at:new Date().toISOString(),revision,venue:catalog.venue.name,start:s.start,end:s.end,category:s.category,source:s.salesReference,simulation:simulated()||example,rows:s.rows.map(r=>({id:r.id,name:r.name,recipeId:r.recipeId||'',reference:r.recipeId?'recipe:'+r.recipeId:r.reference,sold:r.sold,net:r.net,cost:r.cost}))};
+ }
+ async function captureValuation(){
+  if(historyBusy||venueBusy||restoreBusy)return;historyBusy=true;venueLock(true);
+  try{
+   if(!await settleVenue())throw Error('historyUnavailable');
+   if(valuations.length>=40)throw Error('historyLimit');
+   const expected=revision,key=activeVenue,x=historySnapshot();
+   if(valuations.some(y=>historyComparable(y)===historyComparable(x)))throw Error('historyDuplicate');
+   if(!confirm(T('historyConfirm')))return;
+   const v=statePayload();v.valuations=validateValuations([...valuations,x]);decodeState(v);
+   if(new Blob([JSON.stringify(v)]).size>8*1024*1024)throw Error('historyLimit');
+   const next=await writeDb(v,expected,key);revision=next;valuations=v.valuations;statusStorage('persisted');notify(T('historySaved'));if($('drawer').open)openHistory();
+  }catch(e){if(e.message==='conflict'||e.message==='storageError'){storageBlocked=true;statusStorage(e.message==='conflict'?'conflict':'storageError')}notify(T(['historyUnavailable','historyLimit','historyDuplicate','conflict','storageError'].includes(e.message)?e.message:'copyError'))}
+  finally{historyBusy=false;venueLock(false)}
+ }
+ function exportHistory(){
+  const summary=[[T('historyHelp')],[T('venue'),catalog.venue.name],[T('historySnapshot'),T('from'),T('to'),T('category'),T('source'),T('traceRevision'),T('reportMode'),T('netSales'),T('cost'),T('totalMargin'),T('food')]];
+  const rows=[[T('historySnapshot'),T('traceId'),T('dish'),T('traceRecipe'),T('costSource'),T('portions'),T('price'),T('cost')]];
+  for(const x of valuations){const a=historyTotals(x);summary.push([x.at,x.start,x.end,x.category,x.source,x.revision,T(x.simulation?'dataMode':'real'),a.revenue,a.cost,a.margin,a.food??'—']);for(const r of x.rows)rows.push([x.at,r.id,r.name,r.recipeId||'—',r.reference,r.sold,r.net,r.cost])}
+  download(workbook([['Storico',summary],['Dettaglio',rows]]),'risto-lab-storico-valutazioni.xlsx')
+ }
+ function openHistory(){
+  const host=el('div');host.append(el('p',T('historyHelp')),el('p',T('historyNoOverwrite'),'meta'));
+  const save=lineAction(host,'historyCapture',captureValuation,'primary');save.id='historyCapture';
+  const exp=lineAction(host,'historyExport',exportHistory);exp.disabled=!valuations.length;
+  const list=el('div');list.id='historyRecords';if(!valuations.length)list.append(el('p',T('historyNone')));
+  for(const x of [...valuations].reverse()){const a=historyTotals(x),p=panel(x.start+' – '+x.end+' · '+x.category);p.append(el('p',x.venue+' · '+x.at+' · '+T('traceRevision')+' '+x.revision,'meta'),el('p',T(x.simulation?'dataMode':'real')+' · '+x.source),el('p',T('historyBasis'),'meta'));readout(p,'netSales',eur(a.revenue));readout(p,'cost',eur(a.cost));readout(p,'totalMargin',eur(a.margin));readout(p,'food',pct(a.food));const d=el('details');d.append(el('summary',T('historyRows')));for(const r of x.rows)d.append(el('p',r.name+' · '+num(r.sold)+' × '+eur(r.net)+' · '+T('cost')+': '+eur(r.cost)+' · '+r.reference,'meta'));p.append(d);list.append(p)}
+  host.append(list);dialog(T('historyTitle'),host);
+ }
+ $('historyOpen').onclick=openHistory;
+ const t10Settings=renderSettings;
+ renderSettings=function(){t10Settings();const p=panel(T('portableTitle'));p.append(el('p',T('portableHelp')));const b=lineAction(p,'portableTitle',()=>$('portableFile').click());b.id='portableOpen';$('portableFile').setAttribute('aria-label',T('portableTitle'));$('moduleBody').append(p)};
+ $('portableFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||venueBusy||restoreBusy||historyBusy)return;
+  if(f.size>8*1024*1024){notify(T('copyError'));return}
+  venueLock(true);try{
+   if(!await settleVenue())throw Error('restoreNotReady');
+   const v=JSON.parse(await f.text());decodeState(v);const x=v.copyIdentity;
+   if(v.example||!x||x.schema!=='ristolab.venue-copy/1'||x.namespace!=='professional-suite-v2-uat'||!venueKey(x.key)||!Number.isSafeInteger(x.baseRevision)||x.baseRevision<1)throw Error('portableInvalid');
+   const name=prompt(T('portableName'),v.venue.name);if(name===null)return;
+   const trimmed=name.trim();if(!trimmed||trimmed.length>120||venueIndex.some(y=>y.name.trim().toLocaleLowerCase()===trimmed.toLocaleLowerCase()))throw Error('venueExisting');
+   if(!confirm(T('portableConfirm')+'\n'+v.venue.name+' → '+trimmed))return;
+   delete v.copyIdentity;v.venue.name=trimmed;if(v.c5)v.c5.reviews=[];decodeState(v);
+   const key='venue-'+uid(),rev=await writeDb(v,0,key);activateVenue(key,{payload:v,revision:rev},venueIndex);notify(T('portableSaved'));
+  }catch(e){notify(T(['restoreNotReady','portableInvalid','venueExisting','venueLimit'].includes(e.message)?e.message:'copyError'))}
+  finally{venueLock(false)}
+ };
  const originalVenueBoot=bootC4;bootC4=async function(){await originalVenueBoot();showVenues()};
 
 bootC4();
