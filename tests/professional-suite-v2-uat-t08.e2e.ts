@@ -32,3 +32,14 @@ test('T08: failed durable restore leaves visible and persisted values unchanged'
  expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);expect(await page.evaluate<number>('revision')).toBe(rev);
  await page.reload();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);
 });
+test('T08: stale tab cannot restore over newer data, declined restore does not write',async({page,context})=>{
+ await page.goto(root);const status=page.locator('#storageStatus');await expect(status).toHaveAttribute('data-state','persisted');
+ const before=await page.evaluate<string>('JSON.stringify(statePayload())'),rev=await page.evaluate<number>('revision'),copy=JSON.parse(before);
+ copy.products[0].price=999;
+ await page.locator('[data-module="8"]').click();
+ page.once('dialog',d=>d.dismiss());await page.locator('#restoreFile').setInputFiles(input(copy));await expect(status).toHaveAttribute('data-state','persisted');await expect.poll(()=>page.evaluate('restoreBusy')).toBe(false);expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);expect(await page.evaluate<number>('revision')).toBe(rev);
+ const other=await context.newPage();await other.goto(root);await expect(other.locator('#storageStatus')).toHaveAttribute('data-state','persisted');
+ await other.locator('[data-module="3"]').click();await other.locator('#packPrice').fill('7');await other.locator('#packPrice').blur();await expect(other.locator('#storageStatus')).toHaveAttribute('data-state','persisted');expect(await other.evaluate<number>('revision')).toBeGreaterThan(rev);
+ page.once('dialog',d=>d.accept());await page.locator('#restoreFile').setInputFiles(input(copy));await expect(status).toHaveAttribute('data-state','conflict');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);
+ await page.reload();await expect(status).toHaveAttribute('data-state','persisted');expect(await page.evaluate('catalog.products[0].price')).toBe(7);await other.close();
+});
