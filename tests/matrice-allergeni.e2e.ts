@@ -12,12 +12,13 @@ function pdfFixture(){
  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream'];
  let s='%PDF-1.4\n';const offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(s));s+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});const x=Buffer.byteLength(s);s+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Buffer.from(s);
 }
-test('beta route, CSV, code summary, mobile and accessibility',async({page})=>{
+test('didactic edition route, CSV, code summary, mobile and accessibility',async({page})=>{
  await page.goto(root+'/instructor/menu-engineering/');
  await page.getByRole('link',{name:/Apri Matrice Allergeni Beta/}).click();
  await expect(page).toHaveURL(route);
  await page.locator('[data-l="it"]').click();
- await expect(page.locator('#releaseNotice')).toContainText('VERSIONE SPERIMENTALE');
+ await expect(page.locator('#releaseNotice')).toContainText('EDIZIONE DIDATTICA');
+ await expect(page.locator('#releaseNotice')).toContainText('Non usare per informare il cliente, anche dopo la revisione.');
  await page.locator('#file').setInputFiles({name:'test-SIMULACION.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
  await expect(page.locator('#tb tr')).toHaveCount(1);
  await expect(page.locator('#tb tr .code-summary strong')).toHaveText('1, 4, 7');
