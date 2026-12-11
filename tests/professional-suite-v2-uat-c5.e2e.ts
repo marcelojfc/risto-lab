@@ -35,3 +35,31 @@ test('C5 integrated declarations, review revocation, menu, scenarios and native 
 });
 
 test('C6 print: transient status never obscures internal menu draft',async({page})=>{await page.goto(root);await expect(page.locator('#storageStatus')).toHaveAttribute('data-state','persisted');await page.locator('[data-module="7"]').click();for(const fmt of ['a4','a5']){await page.locator('#menuFormat').selectOption(fmt);await page.evaluate("notify('UAT fixture transient notice')");await expect(page.locator('#toast')).toBeVisible();await page.emulateMedia({media:'print'});await expect(page.locator('#toast')).toBeHidden();await expect(page.locator('#menuPreview')).toBeVisible();await expect(page.locator('#menuPreview .menu-dish')).toHaveCount(8);await expect(page.locator('#menuPreview')).toContainText('BOZZA INTERNA');await page.emulateMedia({media:'screen'})}});
+
+
+test('Maintenance: recipe XLSX, CSV, DOCX and structured PDF import, atomic and unverified',async({page})=>{
+ test.setTimeout(120000);
+ page.on('dialog',d=>d.accept());
+ await page.goto(root);const saved=async()=>await expect(page.locator('#storageStatus')).toHaveAttribute('data-state','persisted');
+ const nav=async(i:number)=>await page.locator('[data-module="'+i+'"]').click();
+ const load=async(name:string,buffer:Buffer)=>{await nav(2);await page.locator('.c5-steps button').first().click();await page.locator('#externalRecipeFile').setInputFiles({name,mimeType:'application/octet-stream',buffer})};
+ await saved();const demo=await page.locator('#venue').inputValue();await page.locator('#newVenue').click();await page.locator('#newVenueName').fill('Synthetic import test');await page.locator('#venueForm button[type=submit]').click();await expect(page.locator('#drawer')).not.toBeVisible();await saved();const venue=await page.locator('#venue').inputValue();
+ const h=['ID','Categoría','Plato','Ingredientes declarados (carta/ficha)','Ingredientes propuestos (no confirmados)','Verificación / discrepancia','Fuente Canva','Estado','Idioma','Resumen de alérgenos · NO VALIDADO'];
+ const rows=Array.from({length:227},(_,i)=>['TEST-'+(i+1),'Categoría '+(i%17),'Plato de prueba '+i,'pan; huevo','leche','Verificar','Fuente ficticia','Pendiente','es','INDICIOS']);
+ const xlsx=await page.evaluate(async({h,rows})=>Array.from(new Uint8Array(await (window as any).eval('workbook')([['Carta',[h,...rows]],['Leyenda',[['Verde','No confirmado']]]]).arrayBuffer())),{h,rows});
+ await load('recipes.xlsx',Buffer.from(xlsx));await expect(page.locator('#toast')).toContainText('227');await saved();
+ expect(await page.evaluate('s.rows.length===227&&catalog.recipes.length===227&&catalog.recipes.every(r=>r.servings===null&&r.lines.length===3&&r.lines.every(l=>l.qty===null&&l.allergens===null))&&s.rows.every(r=>r.sold===null&&r.net===null&&r.cost===null&&r.simulation)&&c5.evidence.length===0&&c5.reviews.length===0')).toBe(true);
+ expect(await page.evaluate('catalog.recipes[1].category')).toBe('Categoría 1');
+ await expect(page.locator('.a-table .a-state-0')).toHaveCount(227*14);
+ const before=await page.evaluate('JSON.stringify(statePayload())');await load('duplicate.csv',Buffer.from('ID,Categoría,Plato,Ingredientes\nTEST-1,Test,Duplicate,leche'));await expect(page.locator('#toast')).toContainText('duplicati');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);
+ await load('invalid.csv',Buffer.from('ID,Categoría,Plato,Ingredientes\nNEW-1,Test,Valid,leche\nNEW-2,Test,Bad,'));await expect(page.locator('#toast')).toContainText('Nessuna importazione');expect(await page.evaluate('JSON.stringify(statePayload())')).toBe(before);
+ await load('new.csv',Buffer.from('ID,Categoría,Plato,Ingredientes\nNEW-1,Test,CSV recipe,"pan; huevo"'));await expect(page.locator('#toast')).toContainText('1');await saved();
+ const docx=await page.evaluate(async()=>{const make=(window as any).eval('zip');const table=[['ID','Categoría','Plato','Ingredientes'],['NEW-2','Test','Word recipe','pan; leche']].map(r=>'<w:tr>'+r.map(c=>'<w:tc><w:p><w:r><w:t>'+c+'</w:t></w:r></w:p></w:tc>').join('')+'</w:tr>').join('');return Array.from(new Uint8Array(await make({'word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl>'+table+'</w:tbl></w:body></w:document>'}).arrayBuffer()))});
+ await load('recipe.docx',Buffer.from(docx));await expect(page.locator('#toast')).toContainText('1');await saved();
+ // Mock PDF.js text extraction only, testing the structured import integration without external network.
+ await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:'export const GlobalWorkerOptions={};export function getDocument(){return {promise:Promise.resolve({numPages:1,getPage:async()=>({getTextContent:async()=>({items:[{str:"ID|Categoría|Plato|Ingredientes",hasEOL:true},{str:"NEW-3|Test|PDF recipe|pan; huevo",hasEOL:true}]})}),destroy:async()=>{}})}}'}));
+ await load('recipe.pdf',Buffer.from('%PDF-1.4 fixture'));await expect(page.locator('#toast')).toContainText('1');await saved();
+ expect(await page.evaluate('s.rows.length===230&&catalog.recipes.length===230&&c5.evidence.length===0')).toBe(true);
+ await page.reload();await saved();await expect(page.locator('#venue')).toHaveValue(venue);expect(await page.evaluate('s.rows.length')).toBe(230);
+ await page.locator('#venue').selectOption(demo);await saved();expect(await page.evaluate('s.rows.length')).toBe(8);
+});
