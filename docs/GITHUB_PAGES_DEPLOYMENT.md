@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-Destinazione autorizzata: repository pubblico `manzo8b/risto-lab`, sito `https://manzo8b.github.io/risto-lab/`.
+Destinazione autorizzata: repository pubblico `marcelojfc/risto-lab`, sito `https://marcelojfc.github.io/risto-lab/`.
 
 Fonti ufficiali verificate durante questa fase: [Astro GitHub Pages](https://docs.astro.build/en/guides/deploy/github/) e [withastro/action](https://github.com/withastro/action). Versioni correnti riportate dalla documentazione: checkout v7, withastro/action v6, deploy-pages v5, Node 24.
 
