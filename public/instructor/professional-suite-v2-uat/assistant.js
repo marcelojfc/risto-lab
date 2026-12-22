@@ -317,7 +317,7 @@
   }
   // Fixed position under the field, so the header grid (desktop and phone) is left untouched.
   function place() { if (!pop) return; const r = input.getBoundingClientRect(), w = Math.min(440, innerWidth - 24); pop.style.top = Math.round(r.bottom + 6) + 'px'; pop.style.left = Math.round(Math.max(12, Math.min(r.left, innerWidth - w - 12))) + 'px'; pop.style.width = w + 'px'; }
-  addEventListener('resize', place); addEventListener('scroll', () => { if (pop && !pop.hidden) place(); }, { passive: true });
+  addEventListener('resize', place); addEventListener('scroll', () => { if (pop && !pop.hidden) { if (input.getBoundingClientRect().bottom < 0) closePop(); else place(); } }, { passive: true });
   function closePop() { if (pop) pop.hidden = true; }
   function openPop() {
     place();

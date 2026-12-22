@@ -3,7 +3,7 @@ const root=process.env.LIVE_URL||'http://127.0.0.1:4330/risto-lab';
 const suite='/instructor/professional-suite/';
 const routes=['/instructor/recipe-manager/','/instructor/supplier-manager/','/instructor/menu-engineering/matrice-allergeni/','/instructor/food-cost-calculator/','/instructor/menu-engineering-dashboard/','/instructor/menu-design-studio/','/instructor/restaurant-simulator/'];
 test('home, suite, and seven app routes are connected with review guidance',async({page})=>{
- await page.goto(root+'/');await page.locator('#strumenti a.button').click();await expect(page).toHaveURL(root+suite);
+ await page.goto(root+'/');await expect(page.locator('#strumenti a.button').first()).toHaveAttribute('href','/risto-lab/instructor/professional-suite-v2-uat/');await page.locator('#strumenti a.button.secondary').click();await expect(page).toHaveURL(root+suite);
  await expect(page.locator('.suite-grid:not(.suite-planned) .suite-card')).toHaveCount(7);
  await expect(page.locator('.suite-planned .suite-card')).toHaveCount(0);
  await expect(page.locator('.suite-card .suite-purpose')).toHaveCount(7);
