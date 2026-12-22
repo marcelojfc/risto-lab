@@ -43,18 +43,19 @@ test('homepage and resources cards fit phone width and leave the official brand 
  await page.goto(root+'/');
  const hero=page.locator('.rl-home .rl-visual');
  expect(await hero.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThanOrEqual(260);
- await expect(page.getByRole('link',{name:'Scopri le risorse libere'})).toBeVisible();
+ await expect(page.locator('.rl-hero-copy').getByRole('link',{name:'Apri la Professional Suite'})).toHaveAttribute('href','/risto-lab/instructor/professional-suite-v2-uat/');
 });
 
-test('home guides visitors before the suite and keeps adjacent sections compact',async({page},info)=>{
+test('home leads with the Professional Suite, then guides visitors, with compact adjacent sections',async({page},info)=>{
  for(const width of [390,768,1440]){
   await page.setViewportSize({width,height:900});await page.goto(root+'/');
-  const m=await page.evaluate(()=>{const r=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {startTop:r('#inizia .rl-section-head').top,startBottom:r('#inizia').bottom,headingTop:r('#strumenti .rl-suite-copy').top,headingBottom:r('#strumenti .rl-suite-intro').bottom,tilesTop:r('#strumenti .rl-white-panel').top,heroContentBottom:Math.max(r('.rl-hero-copy').bottom,r('.rl-visual').bottom),width:innerWidth,scroll:document.documentElement.scrollWidth}});
-  expect(m.startTop-m.heroContentBottom).toBeGreaterThanOrEqual(0);
-  expect(m.startTop-m.heroContentBottom).toBeLessThanOrEqual(100);
-  expect(m.headingTop-m.startBottom).toBeGreaterThanOrEqual(0);
-  expect(m.headingTop-m.startBottom).toBeLessThanOrEqual(70);
-  expect(m.tilesTop-m.headingBottom).toBeLessThanOrEqual(24);
+  const m=await page.evaluate(()=>{const r=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {suiteTop:r('#strumenti').top,suiteBottom:r('#strumenti').bottom,startTop:r('#inizia').top,introBottom:r('#strumenti .rl-suite2-grid').bottom,tilesTop:r('#strumenti .rl-suite2-tools').top,heroContentBottom:Math.max(r('.rl-hero-copy').bottom,r('.rl-visual').bottom),width:innerWidth,scroll:document.documentElement.scrollWidth}});
+  expect(m.suiteTop-m.heroContentBottom).toBeGreaterThanOrEqual(0);
+  expect(m.suiteTop-m.heroContentBottom).toBeLessThanOrEqual(100);
+  expect(m.startTop-m.suiteBottom).toBeGreaterThanOrEqual(0);
+  expect(m.startTop-m.suiteBottom).toBeLessThanOrEqual(70);
+  expect(m.tilesTop-m.introBottom).toBeGreaterThanOrEqual(0);
+  expect(m.tilesTop-m.introBottom).toBeLessThanOrEqual(40);
   expect(m.scroll).toBeLessThanOrEqual(m.width);
   await expect(page.locator('#strumenti .rl-product-tile')).toHaveCount(7);
   await info.attach('home-rhythm-'+width,{body:await page.screenshot({animations:'disabled',fullPage:true}),contentType:'image/png'});
@@ -71,7 +72,7 @@ test('Professional Suite fills every row without an orphan right-hand column',as
   await page.setViewportSize({width,height:900});await page.goto(root+'/');
   const data=await page.evaluate(()=>{
    const rect=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
-   const grid=rect('#strumenti .rl-product-grid'),intro=rect('#strumenti .rl-suite-intro'),layout=rect('#strumenti .rl-suite-layout'),copy=rect('#strumenti .rl-suite-copy'),cta=rect('#strumenti .rl-suite-intro>a.button');
+   const grid=rect('#strumenti .rl-product-grid'),intro=rect('#strumenti .rl-suite2-grid'),layout=rect('#strumenti .rl-suite2-tools'),copy=rect('#strumenti .rl-suite2-points'),cta=rect('#strumenti .rl-suite2-copy a.button');
    const rows: {top:number,left:number,right:number,count:number}[]=[];
    for(const tile of document.querySelectorAll('#strumenti .rl-product-tile')){const r=tile.getBoundingClientRect();let row=rows.find(x=>Math.abs(x.top-r.top)<2);if(!row){row={top:r.top,left:r.left,right:r.right,count:0};rows.push(row)}row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);row.count++}
    return {rows,gridLeft:grid.left,gridRight:grid.right,introWidth:intro.width,layoutWidth:layout.width,copyLeft:copy.left,copyBottom:copy.bottom,ctaLeft:cta.left,ctaTop:cta.top,scroll:document.documentElement.scrollWidth};

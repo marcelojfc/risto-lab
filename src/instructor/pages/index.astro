@@ -4,9 +4,9 @@ import Public from '../../layouts/Public.astro';
 import GettingStarted from '../../components/GettingStarted.astro';
 
 const highlights=[
- {kind:'CURRICULUM · 26 UNITÀ',title:'Il Servizio in Sala',evidence:'26 unità formative · percorso guidato',detail:'Un curriculum che collega fondamenti, operatività e simulazioni del servizio.',href:'/instructor/programmi/il-servizio-in-sala/',image:'/materiali/res-visual-ciclo-servizio.png',alt:'Visuale didattica del ciclo del servizio'},
- {kind:'UNITÀ 06 · PARZIALE',title:'La mise en place',evidence:'12 slide · laboratorio · checklist',detail:'Preparazione del coperto, controllo della qualità e prova pratica guidata.',href:'/instructor/unita/06-la-mise-en-place/',image:'/materiali/res-mep-image.webp',alt:'Infografica Risto-Lab sulla mise en place'},
- {kind:'RISORSA LIBERA · 5 LEZIONI',title:'Conoscere la sicurezza',evidence:'5 lezioni · 15 domande guidate',detail:'Materiale aperto, con riferimenti normativi e quiz non certificanti.',href:'/instructor/laboratorio-sicurezza/lezioni/',image:'/materiali/res-visual-igiene.png',alt:'Illustrazione didattica relativa alla sicurezza e all’igiene'}
+ {kind:'CURRICULUM · 26 UNITÀ',title:'Il Servizio in Sala',evidence:'26 unità formative · percorso guidato',detail:'Un curriculum che collega fondamenti, operatività e simulazioni del servizio.',href:'/instructor/programmi/il-servizio-in-sala/',image:'/materiali/home/ciclo-servizio',alt:'Visuale didattica del ciclo del servizio'},
+ {kind:'UNITÀ 06 · PARZIALE',title:'La mise en place',evidence:'12 slide · laboratorio · checklist',detail:'Preparazione del coperto, controllo della qualità e prova pratica guidata.',href:'/instructor/unita/06-la-mise-en-place/',image:'/materiali/home/mep-image',alt:'Infografica Risto-Lab sulla mise en place'},
+ {kind:'RISORSA LIBERA · 5 LEZIONI',title:'Conoscere la sicurezza',evidence:'5 lezioni · 15 domande guidate',detail:'Materiale aperto, con riferimenti normativi e quiz non certificanti.',href:'/instructor/laboratorio-sicurezza/lezioni/',image:'/materiali/home/igiene',alt:'Illustrazione didattica relativa alla sicurezza e all’igiene'}
 ];
 const pathways=[
  {icon:'◈',name:'Servizio in sala',detail:'Preparazione, accoglienza, servizio e chiusura.',href:'/programmi/#servizio'},
@@ -23,15 +23,36 @@ const pathways=[
    <p class="rl-eyebrow-line">RISTO-LAB / HOSPITALITY TRAINING</p>
    <h1 id="rl-home-title">Il servizio si impara<br/><em>La qualità si costruisce</em></h1>
    <p class="lead muted">La formazione incontra il lavoro reale nella ristorazione. Competenze di sala, simulazioni, laboratori e strumenti concreti per chi insegna e per chi vuole imparare.</p>
-   <div class="actions"><a class="button" href="#inizia">Scegli da dove iniziare ↗</a><a class="button secondary" href={withBase('/risorse/')}>Scopri le risorse libere</a></div>
+   <div class="actions"><a class="button" href="#inizia">Scegli da dove iniziare ↗</a><a class="button secondary" href={withBase('/instructor/professional-suite-v2-uat/')}>Apri la Professional Suite</a></div>
    <div class="rl-hero-metrics"><span>◉ 26 unità del curriculum</span><span>◈ 5 lezioni libere</span><span>◇ Approccio pratico</span></div>
   </div>
-  <div class="rl-visual"><img src={withBase('/materiali/res-mep-table.webp')} alt="Illustrazione didattica della tavola apparecchiata, con piatti, posate e bicchieri" width="1376" height="1101" fetchpriority="high"/><span class="rl-photo-label">Unità 06 · La mise en place</span></div>
+  <div class="rl-visual"><img src={withBase('/materiali/home/mep-table-1100.webp')} srcset={`${withBase('/materiali/home/mep-table-720.webp')} 720w, ${withBase('/materiali/home/mep-table-1100.webp')} 1100w`} sizes="(max-width: 900px) 100vw, 50vw" alt="Illustrazione didattica della tavola apparecchiata, con piatti, posate e bicchieri" width="1100" height="880" fetchpriority="high"/><span class="rl-photo-label">Unità 06 · La mise en place</span></div>
  </section>
 
- <GettingStarted/>
-
- <section class="section rl-band--white" id="strumenti" aria-labelledby="home-suite-title"><div class="rl-suite-layout"><div class="rl-suite-intro"><div class="rl-suite-copy"><p class="rl-eyebrow-line">PROFESSIONAL SUITE</p><h2 id="home-suite-title">Dalla ricetta alla decisione</h2><p class="lead muted">Sette strumenti per gestire il ristorante, dalla ricetta ai risultati economici. Analisi preliminari e verifica umana.</p></div><a class="button" href={withBase('/instructor/professional-suite/')}>Apri Professional Suite ↗</a></div><div class="rl-white-panel"><p class="rl-eyebrow-line">STRUMENTI OPERATIVI · ANTEPRIME E BETA</p><div class="rl-feature-grid rl-product-grid">{[
+ <section class="section rl-band--white rl-suite2" id="strumenti" aria-labelledby="home-suite-title">
+  <div class="rl-suite2-grid">
+   <div class="rl-suite2-copy">
+    <p class="rl-eyebrow-line">PROFESSIONAL SUITE 2.0 · EDIZIONE DIDATTICA</p>
+    <h2 id="home-suite-title">Chiedi al tuo ristorante</h2>
+    <p class="lead muted">Ricette, allergeni, prodotti, costi, vendite, scenari e carta in un’unica app. Fai una domanda e rispondono i numeri del tuo locale, con il perché e il modulo da aprire.</p>
+    <ul class="rl-suite2-points">
+     <li><strong>Prezzo giusto</strong> per il food cost che vuoi, IVA inclusa</li>
+     <li><strong>Cosa succede se</strong> un ingrediente o un prezzo cambia</li>
+     <li><strong>Cosa fare questa settimana</strong>, piatto per piatto</li>
+     <li><strong>Privato</strong>: tutto resta nel browser, nessun dato esce dal dispositivo</li>
+    </ul>
+    <div class="actions"><a class="button" href={withBase('/instructor/professional-suite-v2-uat/')}>Apri la Suite 2.0 ↗</a><a class="button secondary" href={withBase('/instructor/professional-suite/')}>Tutti gli strumenti</a></div>
+   </div>
+   <figure class="rl-suite2-demo" aria-labelledby="rl-suite2-caption">
+    <div class="rl-suite2-bar" aria-hidden="true">Chiedi o cerca un piatto</div>
+    <div class="rl-suite2-q">A che prezzo devo vendere la Carbonara per avere il 30% di food cost?</div>
+    <div class="rl-suite2-a"><strong>Almeno 11,34 € netti</strong> (12,47 € con IVA al 10%). Oggi è a 13,00 €: il prezzo attuale basta già.<span>Costo ingredienti 3,40 € · Apri Costi dei piatti</span></div>
+    <div class="rl-suite2-q">Se la pasta secca aumenta del 10%?</div>
+    <div class="rl-suite2-a"><strong>Entra in 4 piatti.</strong> Il costo ingredienti del periodo sale di 22,80 €; il food cost passa da 40,99% a 41,26%.<span>Simulazione: i prezzi salvati non cambiano</span></div>
+    <figcaption id="rl-suite2-caption">Risposte reali della Suite con i dati di prova di Bistro Ave, un locale immaginario.</figcaption>
+   </figure>
+  </div>
+  <div class="rl-white-panel rl-suite2-tools"><p class="rl-eyebrow-line">STRUMENTI SINGOLI · ANTEPRIME E BETA</p><div class="rl-feature-grid rl-product-grid">{[
  ['01','Recipe Manager','Ricette, ingredienti e rese','/instructor/recipe-manager/'],
  ['02','Supplier Manager','Acquisti, fornitori e schede','/instructor/supplier-manager/'],
  ['03','Matrice Allergeni','Indizi e verifica documentale','/instructor/menu-engineering/matrice-allergeni/'],
@@ -39,10 +60,14 @@ const pathways=[
  ['05','Menu Engineering Dashboard','Popolarità e marginalità','/instructor/menu-engineering-dashboard/'],
  ['06','Menu Design Studio','Carta multilingue in tre stili','/instructor/menu-design-studio/'],
  ['07','Restaurant Simulator','Scenari economici e pareggio','/instructor/restaurant-simulator/']
- ].map(([n,label,detail,href])=><a class="rl-feature rl-product-tile" href={withBase(href)}><span class="rl-product-index">{n}</span><strong>{label}</strong><p>{detail}</p><span class="rl-product-open" aria-hidden="true">↗</span></a>)}</div></div></div></section>
+ ].map(([n,label,detail,href])=><a class="rl-feature rl-product-tile" href={withBase(href)}><span class="rl-product-index">{n}</span><strong>{label}</strong><p>{detail}</p><span class="rl-product-open" aria-hidden="true">↗</span></a>)}</div></div>
+ </section>
+
+ <GettingStarted/>
+
  <section class="section rl-band--sage" id="in-evidenza">
   <div class="rl-section-head"><div><p class="rl-eyebrow-line">SCOPRI I MATERIALI</p><h2>Da dove iniziare</h2></div><a class="rl-link" href={withBase('/programmi/')}>Tutte le unità del programma ↗</a></div>
-  <div class="rl-card-grid">{highlights.map(card=><article class="rl-course-card"><a class="rl-card-image" href={withBase(card.href)} aria-label={'Apri '+card.title}><img src={withBase(card.image)} alt={card.alt} loading="lazy" decoding="async"/></a><div class="rl-card-body"><span class="rl-chip rl-chip--accent">{card.kind}</span><h3>{card.title}</h3><p>{card.detail}</p><p class="rl-card-meta"><strong>{card.evidence}</strong></p><a class="rl-card-action" href={withBase(card.href)}>Esplora il materiale ↗</a></div></article>)}</div>
+  <div class="rl-card-grid">{highlights.map(card=><article class="rl-course-card"><a class="rl-card-image" href={withBase(card.href)} aria-label={'Apri '+card.title}><img src={withBase(card.image+'-800.webp')} srcset={`${withBase(card.image+'-480.webp')} 480w, ${withBase(card.image+'-800.webp')} 800w`} sizes="(max-width: 760px) 100vw, 33vw" alt={card.alt} loading="lazy" decoding="async"/></a><div class="rl-card-body"><span class="rl-chip rl-chip--accent">{card.kind}</span><h3>{card.title}</h3><p>{card.detail}</p><p class="rl-card-meta"><strong>{card.evidence}</strong></p><a class="rl-card-action" href={withBase(card.href)}>Esplora il materiale ↗</a></div></article>)}</div>
  </section>
  <section class="section rl-band--white" id="ambiti">
   <div class="rl-section-head"><div><p class="rl-eyebrow-line">TROVA IL TUO PERCORSO</p><h2>Scegli il percorso adatto al tuo lavoro</h2></div></div>
@@ -61,3 +86,17 @@ const pathways=[
  <section class="contact-band"><p class="rl-eyebrow-line">RISTO-LAB · FORMAZIONE APPLICATA</p><h2>La professionalità nasce dai dettagli</h2><a class="button" href={withBase('/contatti/')}>Contatti e progetto ↗</a></section>
 </div>
 </Public>
+<style>
+ .rl-suite2-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(22px,3vw,36px)}
+ .rl-suite2-copy h2{margin-top:6px}
+ .rl-suite2-points{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+ .rl-suite2-points li{position:relative;padding-left:26px;line-height:1.5}
+ .rl-suite2-points li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35}
+ .rl-suite2-demo{margin:0;background:#12233f;color:#fff;border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 30px 60px -36px #0f1e38;display:grid;gap:12px}
+ .rl-suite2-bar{border:1px solid #ffffff33;border-radius:999px;padding:11px 18px;color:#ffffffb8;font-size:15px;background:#ffffff12}
+ .rl-suite2-q{justify-self:end;max-width:88%;background:#ffffff1f;border-radius:16px 16px 4px 16px;padding:10px 14px;font-weight:600;line-height:1.45}
+ .rl-suite2-a{max-width:94%;background:#fff;color:#152238;border-radius:16px 16px 16px 4px;padding:12px 15px;line-height:1.55}
+ .rl-suite2-a span{display:block;margin-top:6px;font-size:13px;color:#4d5d75}
+ .rl-suite2-demo figcaption{font-size:13px;color:#ffffffc4;margin-top:2px}
+ @media (max-width:900px){.rl-suite2-grid{grid-template-columns:1fr}}
+</style>

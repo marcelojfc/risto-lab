@@ -18,7 +18,7 @@ test('MANZO full-site representative browser evidence',async({page},info)=>{
 });
 test('home seven tools and legal disclosures remain consistent',async({page})=>{
  await page.goto(root+'/');await expect(page.locator('#strumenti .rl-feature')).toHaveCount(7);
- await expect(page.locator('#strumenti')).toContainText('Sette strumenti');
+ await expect(page.locator('#strumenti')).toContainText('Chiedi al tuo ristorante');await expect(page.locator('#strumenti .rl-suite2-demo')).toContainText('11,34');
  await page.goto(root+'/legal/');await expect(page.getByRole('heading',{name:'Strumenti professionali e sicurezza alimentare'})).toBeVisible();
  await page.goto(root+'/privacy/');await expect(page.getByRole('heading',{name:'Professional Suite e importazioni'})).toBeVisible();
 });
@@ -49,7 +49,7 @@ test('public typography uses one hierarchy, and the Home visual uses the landsca
   expect(styles.hero.font).toBe(styles.suite.font);expect(styles.hero.weight).toBe(styles.suite.weight);
   expect(styles.suite.size).toBe(styles.method.size);expect(styles.method.size).toBe(styles.resources.size);
   expect(styles.hero.size).toBeGreaterThan(styles.suite.size);expect(styles.suite.size).toBeGreaterThan(styles.card.size);
-  const img=page.locator('.rl-home .rl-visual img');await expect(img).toHaveAttribute('src',/res-mep-table\.webp$/);
+  const img=page.locator('.rl-home .rl-visual img');await expect(img).toHaveAttribute('src',/home\/mep-table-1100\.webp$/);
   expect(await img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>el.naturalHeight)).toBeTruthy();
   await info.attach('home-type-'+width,{body:await page.screenshot({animations:'disabled',fullPage:true}),contentType:'image/png'});
   await page.goto(root+'/materiali/mise-en-place-masterclass.html');

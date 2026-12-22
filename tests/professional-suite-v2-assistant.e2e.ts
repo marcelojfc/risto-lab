@@ -45,3 +45,17 @@ test('assistant UI: suggestions, answer drawer, module links, no network, access
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
  expect(external).toEqual([]);
 });
+
+test('Suite layout: phone header slides away on scroll down and returns on scroll up; desktop sidebar background runs the full height',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await ready(page);
+ const top=page.locator('.top');
+ await page.evaluate(()=>scrollTo(0,1500));await page.waitForTimeout(400);
+ expect(await top.evaluate((e:HTMLElement)=>e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(1);
+ await page.evaluate(()=>scrollTo(0,1400));await page.waitForTimeout(400);
+ const back=await page.evaluate(()=>{const t=(document.querySelector('.top') as HTMLElement).getBoundingClientRect(),h=(document.querySelector('#hamb') as HTMLElement).getBoundingClientRect();return {top:t.top,hamb:h.top}});
+ expect(back.top).toBeGreaterThanOrEqual(-1);expect(back.hamb).toBeGreaterThanOrEqual(0);
+ await page.locator('#hamb').click();await expect(page.locator('#sidebar')).toBeVisible();
+ await page.setViewportSize({width:1440,height:700});await page.evaluate(()=>scrollTo(0,0));await page.locator('[data-module="5"]').click();
+ const bg=await page.evaluate(()=>{const l=document.querySelector('.layout') as HTMLElement;return {h:l.scrollHeight,vh:innerHeight,image:getComputedStyle(l).backgroundImage}});
+ expect(bg.h).toBeGreaterThan(bg.vh);expect(bg.image).toContain('linear-gradient');
+});
